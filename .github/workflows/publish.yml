@@ -2,6 +2,10 @@ name: Publish the Kairos site
 # Every push to main builds both copies of the site from the code and publishes them:
 #   /        the demo
 #   /beta/   the beta
+#
+# Build and deploy are separate jobs so that "Re-run failed jobs" after a Pages hiccup re-runs only
+# the deploy. When both were one job, a re-run uploaded a second site into the same run and the
+# deploy step refused to choose between the two ('Multiple artifacts named "github-pages"').
 on:
   push:
     branches: [main]
@@ -15,11 +19,8 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -41,5 +42,12 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: app/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
