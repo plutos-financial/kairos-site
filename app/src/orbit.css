@@ -43,14 +43,14 @@ h1{font-size:clamp(2.8rem,5vw,5rem)}h2{font-size:clamp(1.9rem,3.6vw,3.2rem)}
 @font-face{font-family:"Instrument Serif";src:url("./media/instrument-serif.woff2") format("woff2");font-weight:400;font-display:block}
 .name{background:#0B0F1A;color:var(--bone);position:relative;height:120vh;overflow:hidden}
 .name .lab{position:absolute;left:50%;top:7.5vh;transform:translateX(-50%);opacity:.6}
-.name h2{position:absolute;left:60%;top:50%;transform:translate(-50%,-50%);text-align:center;width:min(700px,42vw);font:400 clamp(2.6rem,4.9vw,4.5rem)/1.08 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+.name h2{position:absolute;left:60%;top:44%;transform:translate(-50%,-50%);text-align:center;width:min(700px,42vw);font:400 clamp(2.6rem,4.9vw,4.5rem)/1.08 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
 .name .pc{position:absolute;width:min(396px,21vw);aspect-ratio:3/4.02;overflow:hidden;border-radius:2px;display:grid;place-items:center;isolation:isolate}
 .name .pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform 1.8s var(--ease)}.name .pc:hover img{transform:scale(1.03)}
 .name .pc span{font:400 clamp(1.8rem,2.6vw,2.6rem)/1 "Instrument Serif",Georgia,serif;text-shadow:0 2px 30px rgba(0,0,0,.55)}
-.name .pc.a{left:14vw;top:14vh}.name .pc.b{right:12vw;bottom:-8vh;place-items:end center;padding-bottom:3rem}
-.name .pc.b .ui{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 35%,#2A3A62 0%,#141C33 70%);padding:1.4rem;font-family:var(--mono);font-size:.76rem;color:var(--bone-2);line-height:1.6}
-.name .pc.b .ui b{display:block;color:var(--bone);font:400 1.5rem/1.1 "Instrument Serif",Georgia,serif;margin:.2rem 0 .8rem}.name .pc.b .ui i{display:block;font-style:normal;color:var(--gold);word-break:break-all;margin-top:.6rem}
-.name .pc.b .ui .dots{position:absolute;inset:auto 0 0;height:52%;background:radial-gradient(circle,rgba(255,253,245,.35) 1px,transparent 1.6px) 0 0/22px 22px;mask-image:linear-gradient(180deg,transparent,#000 60%)}
+.name .pc.a{left:14vw;top:14vh}.name .pc.b{right:12vw;bottom:4vh;place-items:end center;padding-bottom:2rem}
+.name .pc.b .ui{position:absolute;inset:0;z-index:-1;overflow:hidden;padding-bottom:4rem!important;background:radial-gradient(ellipse at 50% 35%,#2A3A62 0%,#141C33 70%);padding:1.4rem;font-family:var(--mono);font-size:.76rem;color:var(--bone-2);line-height:1.6}
+.name .pc.b .ui b{display:block;color:var(--bone);font:400 1.35rem/1.1 "Instrument Serif",Georgia,serif;margin:.2rem 0 .7rem}.name .pc.b .ui i{display:block;font-style:normal;color:var(--gold);word-break:break-all;margin-top:.6rem}
+.name .pc.b .ui .dots{position:absolute;inset:auto 0 0;height:70%;background:radial-gradient(circle,rgba(255,253,245,.35) 1px,transparent 1.6px) 0 0/22px 22px;mask-image:linear-gradient(180deg,transparent,#000 60%)}
 .name .cred{position:absolute;left:11vw;bottom:2rem;font-size:.7rem;color:var(--bone-2);opacity:.6}
 @media (max-width:900px){.name{height:auto;padding:5rem 0 4rem}.name .lab,.name h2,.name .pc,.name .cred{position:static;transform:none;margin:0 auto}.name h2{margin:1rem auto 2rem}.name .pc{margin-top:1.5rem;width:min(396px,86vw)}}
 /* cream body */
@@ -95,7 +95,7 @@ footer h4{margin:0 0 .8rem;font-size:.72rem;font-weight:600;letter-spacing:.18em
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.card li,.card .end{opacity:1}}
 /* additions for the site build */
 .skip{position:absolute;left:-999px;top:0;z-index:60;background:var(--bone);color:var(--navy);padding:.6rem 1rem;border-radius:0 0 6px 0}.skip:focus{left:0}
-.lab.ink{color:var(--ink-2);opacity:1}.go{margin-top:2rem}.name .pc{margin:0}.name .ui span{display:block}.name .ui i.dim{color:var(--bone-2)}
+.lab.ink{color:var(--ink-2);opacity:1}.go{margin-top:2rem}.name .pc{margin:0}.name .ui span{display:block;font:400 1.15rem/1.2 "Instrument Serif",Georgia,serif;color:var(--bone);margin-top:.5rem}.name .ui i{font-size:.72rem}.name .ui i.dim{color:var(--bone-2)}
 .card .replay{font:600 .85rem var(--sans);color:var(--ink-2);background:none;border:0;cursor:pointer;min-height:44px;padding:0 .4rem}.card .shown{color:var(--ink-2);font-size:.9rem;margin-left:.6rem}
 .card[data-sample="1"] .ok{display:none}.card:not([data-sample="1"]) .sample{display:none}
 .nav nav a{min-height:44px;display:inline-flex;align-items:center}footer li a{min-height:44px;display:inline-flex;align-items:center}
@@ -104,3 +104,6 @@ footer h4{margin:0 0 .8rem;font-size:.72rem;font-weight:600;letter-spacing:.18em
 /* the menu bar stays readable over the cream pages */
 .nav.light{background:linear-gradient(180deg,var(--bg) 55%,rgba(255,253,245,0))}
 @media (max-width:900px){h1{font-size:clamp(2.3rem,10.5vw,3.2rem)}.cap .c.hero p{font-size:1rem}.cap .c.hero .cta{margin-top:1.4rem;flex-wrap:wrap}.acct{bottom:3vh;width:min(250px,62vw);padding:1rem 1.2rem;border-radius:20px}.acct b{font-size:1.9rem}.acct .row{font-size:.8rem}}
+
+@media (min-width:901px) and (max-width:1200px){.name .pc.b .ui{padding:1rem;font-size:.64rem}.name .ui i{font-size:.6rem}.name .ui span{font-size:1rem}.name .pc.b .ui b{font-size:1.15rem}}
+.name a.pc{text-decoration:none;color:var(--bone)}.name a.pc span{display:inline-flex;align-items:center;gap:.5rem}.name a.pc .arr{transition:transform .5s var(--ease)}.name a.pc:hover .arr{transform:translateX(4px)}

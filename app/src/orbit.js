@@ -188,9 +188,6 @@ async function feed() {
   const n = last.prizes.length;
   $("pLast").textContent = `${n} prize${n === 1 ? "" : "s"}`; $("pLastSub").textContent = `totalling ${usd(total)}`; $("panel").hidden = false;
   $("capWins").textContent = n > 1 ? `Not one winner: the last draw paid ${n} prizes.` : "A public number picks the winner.";
-  // the name card
-  $("nameTitle").textContent = `DRAW OF ${dateOf(last.end_ts).toUpperCase()}`; $("nameSum").textContent = `${n} prize${n === 1 ? "" : "s"} · ${usd(total)}`;
-  $("nameV1").textContent = last.random_value; $("nameV2").textContent = `${String(last.fingerprint).slice(0, 16)}…`;
   // the card plays the real draw
   const tagged = last.prizes.filter((p) => p.ticket);
   nWins = Math.max(1, Math.min(WINS.length, n));
