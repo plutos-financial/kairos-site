@@ -54,13 +54,35 @@
     <span class="lab">Plutus, the god of wealth</span>
     <h2>Money in. Money out.<br />Always yours.</h2>
     <div class="flow">
-      <div class="side in rv"><span class="k">Money in</span><svg class="big" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 32h46M38 16l16 16-16 16"/></svg><p>From your bank into savings in your name. Every dollar is an entry in this month's draw.</p></div>
+      <div class="side in rv"><span class="k">Money in</span><img class="big" src="/src/media/arrow-in.svg" alt="" width="300" height="300" loading="lazy" /><p>From your bank into savings in your name. Every dollar is an entry in this month's draw.</p></div>
       <figure class="pc a rv"><img src="/src/media/plutus.jpg" alt="Plutus, the Greek god of wealth, pouring coins from a box. Hand-coloured engraving." width="890" height="1188" loading="lazy" /><figcaption>Plutus gave without looking at who he gave to. Neither does the draw.</figcaption></figure>
-      <div class="side out rv"><span class="k">Money out</span><svg class="big" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 32h46M38 16l16 16-16 16"/></svg><p>Back to your bank any day, with no penalty. Prizes are added on top of what you saved.</p></div>
+      <div class="side out rv"><span class="k">Money out</span><img class="big" src="/src/media/arrow-out.svg" alt="" width="300" height="300" loading="lazy" /><p>Back to your bank any day, with no penalty. Prizes are added on top of what you saved.</p></div>
     </div>
     <p class="go"><a href="https://app.winplutos.tech/draw">Watch the draw <svg class="arr" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
     <span class="cred">Plutus: 19th-century hand-coloured engraving.</span>
   </div></section>
+
+
+  <!-- The public number: the request, the answer, the check. Figures are filled from the app's draw feed when
+       the browser can read it; until then the placeholders stand. -->
+  <section class="number" id="number">
+    <pre class="hexfield" id="hexfield" aria-hidden="true"></pre>
+    <div class="wrap">
+      <div class="head rv"><span class="lab">The public number</span><h2>The number that picks the winners is not ours.</h2><p>It comes from drand, a public source of random numbers run by independent organisations. Plutos takes the first number published after the entries are locked, checks its signature, then does the sum. Anyone can repeat all three steps.</p></div>
+      <div class="pane p1 rv"><span class="t">1 · Ask for the number</span><b>curl</b> https://api.drand.sh/<i>52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971</i>/public/<i id="numRound">N</i>
+<span class="dim" id="numWhen"># N: the first number published after the fingerprint</span></div>
+      <div class="pane p2 rv"><span class="t">2 · The answer</span>{
+  <b>"round"</b>: <i id="numRound2">N</i>,
+  <b>"randomness"</b>: <i id="numRand">"64 hex characters"</i>,
+  <b>"signature"</b>: <i>"96 hex characters"</i>
+}</div>
+      <div class="pane p3 rv"><span class="t">3 · Check it, then pick</span><em># the number must carry drand's signature, checked against its pinned public key</em>
+randomness == sha256(signature)
+<em># prize i goes to the entry the number points at</em>
+ticket(i) = sha256(randomness + i) mod total_entries</div>
+      <p class="go"><a href="https://app.winplutos.tech/draw">Open any past draw <svg class="arr" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><span class="dim">Your own device re-checks the sum there.</span></p>
+    </div>
+  </section>
 
   <div class="paper" id="paper">
     <div class="panel" id="panel" hidden><div class="wrap">
