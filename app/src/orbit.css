@@ -114,7 +114,7 @@ footer h4{margin:0 0 .8rem;font-size:.72rem;font-weight:600;letter-spacing:.18em
 .people .lab{opacity:.6}
 .people h2.words{font:400 clamp(2.6rem,4.6vw,4.3rem)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;max-width:11em}
 .people .w{display:inline-block;opacity:0;transform:translateY(.5em) rotate(1.5deg);transition:opacity .7s var(--ease),transform .9s var(--ease)}
-.people .w.gold{color:var(--gold);font-style:italic}
+.people .w.gold{color:var(--gold)}
 .people h2.in .w{opacity:1;transform:none}
 .people h2.in .w:nth-child(2){transition-delay:.08s}.people h2.in .w:nth-child(3){transition-delay:.16s}.people h2.in .w:nth-child(4){transition-delay:.24s}.people h2.in .w:nth-child(5){transition-delay:.34s}.people h2.in .w:nth-child(6){transition-delay:.44s}
 .people .lead{color:var(--bone-2);font-size:1.15rem;max-width:30rem;margin:1.4rem 0 2.2rem}
