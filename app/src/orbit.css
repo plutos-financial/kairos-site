@@ -126,3 +126,21 @@ footer h4{margin:0 0 .8rem;font-size:.72rem;font-weight:600;letter-spacing:.18em
 .people .link{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--linel)}
 .people .link:hover{border-color:var(--gold)}
 @media (max-width:900px){.people{padding:4rem 0 5rem}.people .wrap{grid-template-columns:1fr;gap:2rem}.people .statue{margin:0 -1.5rem}.people .statue img{mask-image:linear-gradient(180deg,#000 70%,transparent);-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent)}}
+
+/* iPhone and iPad. --tb is the height of Safari's toolbar: the stage is as tall as the screen with the toolbar
+   hidden, so anything pinned to its foot is lifted by --tb to stay visible while the toolbar is showing. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,.btn{-webkit-tap-highlight-color:transparent}
+:root{--tb:0px}
+@supports (height:100svh){:root{--tb:calc(100lvh - 100svh)}}
+.wrap{width:min(1200px,calc(100% - 3rem - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)))}
+.nav{padding-top:env(safe-area-inset-top,0px)}
+.acct{pointer-events:none}
+.prog{bottom:calc(2rem + var(--tb) + env(safe-area-inset-bottom,0px))}
+.cue{bottom:calc(3.4rem + var(--tb) + env(safe-area-inset-bottom,0px))}
+.cap .c.low{padding-bottom:calc(9vh + var(--tb))}
+@media (max-width:900px){.acct{bottom:calc(3vh + var(--tb) + env(safe-area-inset-bottom,0px))}.cue{bottom:calc(2.4rem + var(--tb) + env(safe-area-inset-bottom,0px))}}
+/* Touch screens: no film grain (a blended full-screen layer makes Safari repaint the page on every scroll frame),
+   no blur on the captions, and no hover effects left stuck after a tap. */
+@media (hover:none){.grain{display:none}.cap .c{filter:none!important;will-change:opacity,transform}
+ .btn:hover,.btn:hover .arr,.name .go a:hover .arr,.number .go a:hover .arr,.name .pc:hover img{transform:none}}
