@@ -26,7 +26,7 @@
   <a class="skip" href="#name">Skip the opening</a>
   <header class="nav" id="nav"><div class="wrap">
     <a class="logo" href="./" aria-label="Plutos home"><img class="lite" src="/src/media/plutos-juju.png" alt="" width="26" height="26" /><img class="dark" src="/src/media/plutos-juju-light.png" alt="" width="26" height="26" />plutos</a>
-    <nav aria-label="Main"><a href="#name">The name</a><a href="#draw">The draw</a><a href="#promise">Promises</a><a href="./how-it-works.html">How it works</a><a href="https://app.winplutos.tech/login">Sign in</a><a href="#invite">Get an invite</a></nav>
+    <nav aria-label="Main"><a href="#name">The name</a><a href="#number">The draw</a><a href="#promise">Promises</a><a href="./how-it-works.html">How it works</a><a href="https://app.winplutos.tech/login">Sign in</a><a href="#invite">Get an invite</a></nav>
   </div></header>
 
   <!-- The opening: one screen pinned while you scroll, the camera pulling back from one account to everyone's,
@@ -37,7 +37,7 @@
       <div class="vig" aria-hidden="true"></div>
       <div class="acct" id="acct" aria-hidden="true"><small>Your savings · example</small><b>$1,240.00</b><div class="row"><span>Next draw <b id="acctNext">this month</b></span><span>Entries <b>3,720</b></span></div></div>
       <div class="cap" id="cap">
-        <div class="c hero"><span class="lab">Prize-linked savings · An invite-only pilot</span><h1>Save money.<br />Every month, a draw.</h1><p>Your money stays yours. The interest it earns pays for the prizes. A public number picks the winners.</p><div class="cta"><a class="btn" href="#invite">Get an invite <svg class="arr" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn ghost" href="#draw">Watch the last draw</a></div></div>
+        <div class="c hero"><span class="lab">Prize-linked savings · An invite-only pilot</span><h1>Save money.<br />Every month, a draw.</h1><p>Your money stays yours. The interest it earns pays for the prizes. A public number picks the winners.</p><div class="cta"><a class="btn" href="#invite">Get an invite <svg class="arr" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn ghost" href="#number">Watch the last draw</a></div></div>
         <div class="c low"><h2>This is your account.</h2><p>Money comes in from your bank and stays in your name. Take it out any day.</p></div>
         <div class="c low"><h2>The longer it stays, the more entries you get.</h2><p>Each ring is a draw your money has been through. More rings, more chances.</p></div>
         <div class="c low"><h2>Everyone saving here is in the draw.</h2><p>Each dot is one saver. The interest they all earn is the prize pot.</p></div>
@@ -91,27 +91,27 @@ ticket(i) = sha256(randomness + i) mod total_entries</div>
       <div class="cell"><small>Draws so far</small><b id="pCount">–</b><div class="sub">every one can be checked</div></div>
     </div></div>
 
-    <section class="draw" id="draw"><div class="wrap">
-      <div><span class="lab rv ink">The draw</span><h2 class="rv">Nobody at Plutos picks the winners.</h2><p class="lead rv">Before each draw, everyone's entries are locked and a fingerprint of them is published. Then a public random number arrives and picks the winning entries. Anyone can open a past draw and redo the sum on their own device.</p><p class="rv go"><a class="btn" href="https://app.winplutos.tech/draw">Every draw <svg class="arr" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div>
-      <div class="card" id="card" data-sample="1"><div class="hd"><h3 id="cardTitle">A sample draw</h3><button type="button" class="replay" id="replay">Replay</button></div>
-        <ol>
-          <li><div><p class="t">Everyone's entries are locked</p><p class="mono" id="cardPrint" data-settle="c8f5637d594308c8c521704e2e1eaaa1971108a83d574d70596968937d35cda2"></p></div></li>
-          <li><div><p class="t">A public random number arrives</p><p class="mono big" id="cardRand" data-settle="7a1c0f5e9d2b4c6a8e1f3d5b7a9c2e4f6b8d0a1c3e5f7b9d2a4c6e8f0b1d3a5c"></p></div></li>
-          <li><div><p class="t">It picks the winning entries</p><div class="picks" id="picks">
-            <div><span>Entry <b data-settle="41,208,113"></b></span><span>$10.22</span></div><div><span>Entry <b data-settle="7,930,552"></b></span><span>$5.11</span></div><div><span>Entry <b data-settle="66,017,480"></b></span><span>$3.40</span></div>
-            <div><span>Entry <b data-settle="12,455,906"></b></span><span>$1.70</span></div><div><span>Entry <b data-settle="58,301,274"></b></span><span>$1.70</span></div><div><span>Entry <b data-settle="3,772,019"></b></span><span>$1.70</span></div>
-          </div></div></li>
-        </ol>
-        <div class="end"><div><strong id="cardTotal">18 prizes</strong> <span class="shown" id="cardShown">6 of 18 shown</span></div><span class="ok" id="cardOk">✓ Checked on this device</span></div>
-        <p class="sample" id="cardNote">A sample, with made-up numbers. Real draws are at <a href="https://app.winplutos.tech/draw">app.winplutos.tech/draw</a>, where your own device re-checks them.</p>
-      </div>
-    </div></section>
 
     <section class="promise" id="promise"><div class="wrap">
       <div class="row rv"><b>What you put in is never touched.</b><span>Your deposit is yours every day, whether you win or not. Prizes come from interest and are added on top. Nobody's savings ever pay for a prize.</span></div>
       <div class="row rv"><b>Yours to take out, any day.</b><span>Savers' money is kept apart from Plutos's own, in an account held only for savers. Withdraw to your bank whenever you like, with no penalty.</span></div>
       <div class="row rv"><b>Nobody here picks the winners.</b><span>Entries are locked and fingerprinted before the public random number exists. Every draw can be re-checked by anyone.</span></div>
       <div class="row rv"><b>One fee for everyone.</b><span>The same share of interest for every saver, whatever they save. No upsells.</span></div>
+    </div></section>
+
+    <section class="people" id="people"><div class="wrap">
+      <figure class="statue rv"><img src="/src/media/plutus-statue.jpg" alt="Plutus pouring coins into a basin that others draw from" width="892" height="765" loading="lazy" /></figure>
+      <div class="txt">
+        <span class="lab rv">Plutus, the god of wealth</span>
+        <h2 class="words" aria-label="Savings that belong to the people."><span class="w">Savings</span> <span class="w">that</span> <span class="w">belong</span> <span class="w">to</span> <span class="w gold">the</span> <span class="w gold">people.</span></h2>
+        <p class="lead rv">Not a bank. Everyone saving here is in the draw together, and what the savings earn goes back to savers.</p>
+        <ol class="facts">
+          <li class="rv"><i>I</i><p><b>What your savings earn pays the prizes.</b> Every month, to savers.</p></li>
+          <li class="rv"><i>II</i><p><b>Take it back any day.</b> No penalty, no lock-up.</p></li>
+          <li class="rv"><i>III</i><p><b>Everyone pays the same.</b> No one here is paid to keep you in.</p></li>
+        </ol>
+        <p class="rv go"><a class="link" href="https://app.winplutos.tech/draw">Watch the draw <svg class="arr" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
+      </div>
     </div></section>
 
     <section class="invite" id="invite"><div class="wrap">
@@ -139,7 +139,7 @@ ticket(i) = sha256(randomness + i) mod total_entries</div>
     <footer>
       <div class="wrap top">
         <div><a class="logo" href="./" aria-label="Plutos home"><img class="lite" src="/src/media/plutos-juju.png" alt="" width="26" height="26" /><img class="dark" src="/src/media/plutos-juju-light.png" alt="" width="26" height="26" />plutos</a><p>Prize-linked savings. Your money stays yours, its interest becomes the prizes, and a public number picks the winners.</p></div>
-        <div><h4>Product</h4><ul><li><a href="#draw">The draw</a></li><li><a href="https://app.winplutos.tech/draw">Every draw</a></li><li><a href="./how-it-works.html">How it works</a></li><li><a href="#invite">Get an invite</a></li></ul></div>
+        <div><h4>Product</h4><ul><li><a href="#number">The draw</a></li><li><a href="https://app.winplutos.tech/draw">Every draw</a></li><li><a href="./how-it-works.html">How it works</a></li><li><a href="#invite">Get an invite</a></li></ul></div>
         <div><h4>Company</h4><ul><li><a href="./case-study.html">How it's built</a></li><li><a href="https://app.winplutos.tech/login">Member sign in</a></li></ul></div>
         <div><h4>Trust</h4><ul><li><a href="./security.html">Security</a></li><li><a href="./privacy.html">Privacy</a></li></ul></div>
       </div>

@@ -1,6 +1,6 @@
-// Homepage: the opening scene (one pinned stage scrubbed by scroll), the draw card, the waitlist (Google
+// Homepage: the opening scene (one pinned stage scrubbed by scroll), the people slide, the waitlist (Google
 // Sheet) and the footer field. Figures come from the app's public draw feed when the browser can reach it;
-// otherwise the card stays a sample and says so. Nothing from core.js: the homepage never touches the demo's
+// otherwise the sample figures stay. Nothing from core.js: the homepage never touches the demo's
 // blockchain library.
 import "./fresh.js"; // reloads a stale cached page after a site update, and refuses to run inside another site's frame
 import built from "./site-config.json";
@@ -71,7 +71,7 @@ function drawField(cv, cam, t) {
 
 // ------------------------------------------------------------------ the scene: scroll progress k in [0,1] drives the camera and the captions
 const lenis = calm ? null : new Lenis({ duration: 1.2, easing: (u) => Math.min(1, 1.001 - Math.pow(2, -10 * u)), smoothWheel: true });
-const scene = $("scene"), cv = $("z"), acct = $("acct"), nav = $("nav"), paper = $("paper"), stage = $("stage"), cue = $("cue");
+const scene = $("scene"), cv = $("z"), acct = $("acct"), nav = $("nav"), paper = $("paper"), people = $("people"), stage = $("stage"), cue = $("cue");
 const caps = [...document.querySelectorAll("#cap .c")], prog = [...document.querySelectorAll("#prog i")];
 const CH = [[0, 0.12], [0.12, 0.26], [0.26, 0.4], [0.4, 0.54], [0.54, 0.72], [0.72, 0.84], [0.84, 1]];
 const youW = world(YOU.r, YOU.c), winW = world(WIN.r, WIN.c);
@@ -121,7 +121,9 @@ function frame() {
     t.style.opacity = on ? 1 : 0; const flip = x > cv.clientWidth - 260;
     t.style.left = flip ? "auto" : x + 16 + "px"; t.style.right = flip ? cv.clientWidth - x + 16 + "px" : "auto"; t.style.top = y - 10 + "px";
   });
-  nav.classList.toggle("light", paper.getBoundingClientRect().top < 70);
+  // the nav is light over the cream pages, dark again over the people slide
+  const pr = people.getBoundingClientRect();
+  nav.classList.toggle("light", paper.getBoundingClientRect().top < 70 && !(pr.top < 70 && pr.bottom > 70));
   cue.style.opacity = 1 - ss(0.005, 0.04, k);
   if (!calm) requestAnimationFrame(frame);
 }
@@ -139,35 +141,8 @@ document.querySelectorAll('a[href^="#"]').forEach((a) =>
 // reveals
 if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")), { threshold: 0.25 });
-  document.querySelectorAll(".rv").forEach((el) => io.observe(el));
-} else document.querySelectorAll(".rv").forEach((el) => el.classList.add("in"));
-
-// ------------------------------------------------------------------ the draw card
-const card = $("card");
-const hidden = (el) => (el.textContent = el.dataset.settle.replace(/[0-9a-f]/g, "·"));
-function settle(el, ms) {
-  const text = el.dataset.settle; const pool = /[a-f]/.test(text) ? "0123456789abcdef" : "0123456789"; const t0 = performance.now();
-  if (calm) return (el.textContent = text);
-  (function tick(t) {
-    const k = Math.min(1, (t - t0) / ms), fixed = Math.floor(k * text.length);
-    el.textContent = text.slice(0, fixed) + text.slice(fixed).replace(/[0-9a-f]/g, () => pool[(Math.random() * pool.length) | 0]);
-    if (k < 1) requestAnimationFrame(tick);
-  })(t0);
-}
-let played = false;
-function play() {
-  const li = card.querySelectorAll("li"), end = card.querySelector(".end"); const at = calm ? 0 : 1;
-  card.querySelectorAll("[data-settle]").forEach(hidden);
-  setTimeout(() => { li[0].classList.add("on"); settle(li[0].querySelector("[data-settle]"), 1400); }, 300 * at);
-  setTimeout(() => { li[1].classList.add("on"); settle(li[1].querySelector("[data-settle]"), 1800); }, 2000 * at);
-  const picks = li[2].querySelectorAll("[data-settle]"); setTimeout(() => li[2].classList.add("on"), 4200 * at);
-  picks.forEach((b, i) => setTimeout(() => settle(b, 700), (4200 + i * 450) * at));
-  setTimeout(() => end.classList.add("on"), (4200 + picks.length * 450 + 500) * at);
-}
-card.querySelectorAll("[data-settle]").forEach(hidden);
-if ("IntersectionObserver" in window) new IntersectionObserver((es) => { if (!es[0].isIntersecting || played) return; played = true; play(); }, { threshold: 0.45 }).observe(card);
-else play();
-$("replay").addEventListener("click", () => { card.querySelectorAll("li,.end").forEach((x) => x.classList.remove("on")); play(); });
+  document.querySelectorAll(".rv,.words").forEach((el) => io.observe(el));
+} else document.querySelectorAll(".rv,.words").forEach((el) => el.classList.add("in"));
 
 // ------------------------------------------------------------------ real figures, when the app's feed can be read from here
 async function feed() {
@@ -193,22 +168,11 @@ async function feed() {
   const m = /(\d{5,})/.exec(String(last.random_source || ""));
   if (m) { $("numRound").textContent = m[1]; $("numRound2").textContent = m[1]; $("numWhen").textContent = `# the first number published after the fingerprint of ${dateOf(last.end_ts)}`; }
   $("numRand").textContent = `"${last.random_value}"`;
-  // the card plays the real draw
+  // the scene\'s dots: as many winners as the last draw paid
   const tagged = last.prizes.filter((p) => p.ticket);
   nWins = Math.max(1, Math.min(WINS.length, n));
   winSet = new Map(WINS.slice(0, nWins).map(([r, c], i) => [r * 1000 + c, i]));
   tagData = tagged.slice(0, 3).map((p) => [nice(p.ticket), usd(p.amount_cents)]); labelTags();
-  $("cardTitle").textContent = `Draw of ${dateOf(last.end_ts)}`;
-  $("cardPrint").dataset.settle = String(last.fingerprint); $("cardRand").dataset.settle = String(last.random_value);
-  const picks = $("picks"); picks.replaceChildren();
-  tagged.slice(0, 6).forEach((p) => {
-    const row = document.createElement("div"); const l = document.createElement("span"); const b = document.createElement("b"); b.dataset.settle = nice(p.ticket);
-    l.append("Entry ", b); const amt = document.createElement("span"); amt.textContent = usd(p.amount_cents); row.append(l, amt); picks.appendChild(row);
-  });
-  $("cardTotal").textContent = `${n} prize${n === 1 ? "" : "s"} totalling ${usd(total)}`; $("cardShown").textContent = tagged.length > 6 ? `6 of ${n} shown` : "";
-  card.dataset.sample = "0";
-  card.querySelectorAll("li,.end").forEach((x) => x.classList.remove("on")); card.querySelectorAll("[data-settle]").forEach(hidden);
-  if (played) play();
 }
 feed();
 
