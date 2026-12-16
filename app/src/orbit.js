@@ -71,7 +71,7 @@ function drawField(cv, cam, t) {
 
 // ------------------------------------------------------------------ the scene: scroll progress k in [0,1] drives the camera and the captions
 const lenis = calm ? null : new Lenis({ duration: 1.2, easing: (u) => Math.min(1, 1.001 - Math.pow(2, -10 * u)), smoothWheel: true });
-const scene = $("scene"), cv = $("z"), acct = $("acct"), nav = $("nav"), paper = $("paper"), stage = $("stage");
+const scene = $("scene"), cv = $("z"), acct = $("acct"), nav = $("nav"), paper = $("paper"), stage = $("stage"), cue = $("cue");
 const caps = [...document.querySelectorAll("#cap .c")], prog = [...document.querySelectorAll("#prog i")];
 const CH = [[0, 0.12], [0.12, 0.26], [0.26, 0.4], [0.4, 0.54], [0.54, 0.72], [0.72, 0.84], [0.84, 1]];
 const youW = world(YOU.r, YOU.c), winW = world(WIN.r, WIN.c);
@@ -110,9 +110,9 @@ function frame() {
     const end = ss(0.86, 0.99, k) > 0; acct.style.left = "50%"; acct.style.top = end ? "14%" : "auto"; acct.style.bottom = end ? "auto" : ""; acct.style.transform = `translate(-50%,0) scale(${s})`;
   } acct.style.opacity = o; acct.style.visibility = o > 0.01 ? "visible" : "hidden";
   caps.forEach((c, i) => {
-    const [a, b] = CH[i]; const w = 0.035;
-    const v = i === 0 ? 1 - ss(b - 0.06, b, k) : i === caps.length - 1 ? ss(a, a + w, k) : ss(a, a + w, k) * (1 - ss(b - w, b, k));
-    c.style.opacity = v; c.style.filter = `blur(${(1 - v) * 10}px)`; c.style.transform = `translateY(${(1 - v) * 14}px)`; c.style.pointerEvents = v > 0.5 && i === 0 ? "auto" : "none";
+    const [a, b] = CH[i]; const w = 0.022; // each caption is fully readable for most of its chapter
+    const v = i === 0 ? 1 - ss(b - 0.04, b, k) : i === caps.length - 1 ? ss(a, a + w, k) : ss(a, a + w, k) * (1 - ss(b - w, b, k));
+    c.style.opacity = v; c.style.filter = `blur(${(1 - v) * 3}px)`; c.style.transform = `translateY(${(1 - v) * 10}px)`; c.style.pointerEvents = v > 0.5 && i === 0 ? "auto" : "none";
   });
   prog.forEach((p, i) => { const [a, b] = CH[i]; p.style.setProperty("--k", clamp((k - a) / (b - a))); });
   const showTags = k > 0.63 && k < 0.84;
@@ -122,6 +122,7 @@ function frame() {
     t.style.left = flip ? "auto" : x + 16 + "px"; t.style.right = flip ? cv.clientWidth - x + 16 + "px" : "auto"; t.style.top = y - 10 + "px";
   });
   nav.classList.toggle("light", paper.getBoundingClientRect().top < 70);
+  cue.style.opacity = 1 - ss(0.005, 0.04, k);
   if (!calm) requestAnimationFrame(frame);
 }
 function raf(t) { lenis && lenis.raf(t); requestAnimationFrame(raf); }
@@ -187,7 +188,7 @@ async function feed() {
   const total = last.prizes.reduce((s, p) => s + p.amount_cents, 0);
   const n = last.prizes.length;
   $("pLast").textContent = `${n} prize${n === 1 ? "" : "s"}`; $("pLastSub").textContent = `totalling ${usd(total)}`; $("panel").hidden = false;
-  $("capWins").textContent = n > 1 ? `Not one winner: the last draw paid ${n} prizes.` : "A public number picks the winner.";
+  $("capWins").textContent = n > 1 ? `The last draw paid ${n} prizes.` : "";
   // the card plays the real draw
   const tagged = last.prizes.filter((p) => p.ticket);
   nWins = Math.max(1, Math.min(WINS.length, n));
