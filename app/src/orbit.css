@@ -48,7 +48,7 @@ h1{font-size:clamp(2.8rem,5vw,5rem)}h2{font-size:clamp(1.9rem,3.6vw,3.2rem)}
 .name .side{text-align:left;display:grid;gap:1rem;justify-items:start}
 .name .side.out{text-align:right;justify-items:end}
 .name .k{font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-.name .big{width:clamp(56px,6vw,84px);height:auto;color:var(--bone)}
+.name .big{width:clamp(220px,21vw,330px);height:auto;filter:drop-shadow(0 30px 28px rgba(0,0,0,.6));margin:-3rem 0 -2.5rem -3rem}.name .side.out .big{margin:-3rem -3rem -2.5rem 0}
 .name .side p{margin:0;font-size:clamp(1.05rem,1.3vw,1.25rem);line-height:1.45;color:var(--bone-2);max-width:20rem}
 .name .pc{margin:0;position:relative;aspect-ratio:3/4.02;overflow:hidden;border-radius:2px}
 .name .pc img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.8s var(--ease)}.name .pc:hover img{transform:scale(1.03)}
@@ -108,3 +108,15 @@ footer h4{margin:0 0 .8rem;font-size:.72rem;font-weight:600;letter-spacing:.18em
 .nav.light{background:linear-gradient(180deg,var(--bg) 55%,rgba(255,253,245,0))}
 @media (max-width:900px){h1{font-size:clamp(2.3rem,10.5vw,3.2rem)}.cap .c.hero p{font-size:1rem}.cap .c.hero .cta{margin-top:1.4rem;flex-wrap:wrap}.acct{bottom:3vh;width:min(250px,62vw);padding:1rem 1.2rem;border-radius:20px}.acct b{font-size:1.9rem}.acct .row{font-size:.8rem}}
 
+
+/* the public number: fin.com's dashed panels, a faint field of hex behind */
+.number{position:relative;background:#0B0F1A;color:var(--bone);padding:8rem 0 7rem;overflow:hidden}
+.number .hexfield{position:absolute;inset:auto 0 0;margin:0;height:62%;font:400 12px/1.9 var(--mono);color:rgba(226,169,58,.2);letter-spacing:.14em;white-space:pre;overflow:hidden;text-align:center;mask-image:radial-gradient(ellipse at 50% 100%,#000 15%,transparent 70%);pointer-events:none}
+.number .wrap{position:relative}
+.number .head{max-width:34rem;margin-bottom:3.5rem}.number .head .lab{opacity:.6}.number h2{font:400 clamp(2.2rem,3.6vw,3.4rem)/1.08 "Instrument Serif",Georgia,serif;margin:.6rem 0 1rem;letter-spacing:-.01em}.number .head p{color:var(--bone-2);margin:0;font-size:1.1rem}
+.number .pane{position:relative;border:1px dashed rgba(255,253,245,.25);padding:2rem 2.2rem;font:400 .9rem/1.75 var(--mono);color:var(--bone-2);background:rgba(11,15,26,.72);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.number .pane b{font-weight:500;color:var(--bone)}.number .pane i{font-style:normal;color:var(--gold)}.number .pane em{font-style:normal;color:#8BD3A6}.number .dim{opacity:.55}
+.number .pane .t{position:absolute;left:1rem;top:-.75rem;background:#0B0F1A;padding:0 .6rem;font:600 .68rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--bone-2)}
+.number .p1{width:min(620px,56%)}.number .p2{width:min(560px,50%);margin:2rem 0 0 auto}.number .p3{width:min(640px,56%);margin:3rem 0 0 8%}
+.number .go{margin:3.5rem 0 0;display:flex;gap:1.2rem;flex-wrap:wrap;align-items:center;color:var(--bone-2)}.number .go a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;text-decoration:none;font-weight:600;color:var(--bone)}.number .go .arr{transition:transform .5s var(--ease)}.number .go a:hover .arr{transform:translateX(4px)}
+@media (max-width:900px){.number{padding:5rem 0 4rem}.number .p1,.number .p2,.number .p3{width:auto;margin:1.5rem 0 0}.number .pane{padding:1.4rem 1.2rem;font-size:.8rem}.name .big{width:200px;margin:-2rem 0 -1.5rem -2.2rem}.name .side.out .big{margin:-2rem 0 -1.5rem -2.2rem}}

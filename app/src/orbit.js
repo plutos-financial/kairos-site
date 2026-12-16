@@ -189,6 +189,10 @@ async function feed() {
   const n = last.prizes.length;
   $("pLast").textContent = `${n} prize${n === 1 ? "" : "s"}`; $("pLastSub").textContent = `totalling ${usd(total)}`; $("panel").hidden = false;
   $("capWins").textContent = n > 1 ? `The last draw paid ${n} prizes.` : "";
+  // the public number section: the drand round of the last draw, when the feed names it
+  const m = /(\d{5,})/.exec(String(last.random_source || ""));
+  if (m) { $("numRound").textContent = m[1]; $("numRound2").textContent = m[1]; $("numWhen").textContent = `# the first number published after the fingerprint of ${dateOf(last.end_ts)}`; }
+  $("numRand").textContent = `"${last.random_value}"`;
   // the card plays the real draw
   const tagged = last.prizes.filter((p) => p.ticket);
   nWins = Math.max(1, Math.min(WINS.length, n));
@@ -271,3 +275,11 @@ const mega = $("mega");
   }
   if (!calm) requestAnimationFrame(tickMega);
 })();
+
+// ------------------------------------------------------------------ the field of hex behind the public number: decorative, random, redrawn slowly
+const hexfield = $("hexfield");
+if (hexfield) {
+  const cell = () => Array.from({ length: 6 }, () => "0123456789ABCDEF"[(Math.random() * 16) | 0]).join("");
+  const draw = () => { const cols = Math.ceil(hexfield.clientWidth / 66) || 12; let s = ""; for (let r = 0; r < 20; r++) s += Array.from({ length: cols }, cell).join("  ") + "\n"; hexfield.textContent = s; };
+  draw(); if (!calm) setInterval(draw, 1100);
+}
