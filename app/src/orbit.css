@@ -63,20 +63,6 @@ h1{font-size:clamp(2.8rem,5vw,5rem)}h2{font-size:clamp(1.9rem,3.6vw,3.2rem)}
 .panel small{display:block;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);margin-bottom:.4rem}
 .panel b{display:block;font-size:2rem;font-weight:500;letter-spacing:-.03em;line-height:1.05}.panel .sub{font-size:.85rem;color:var(--ink-2);margin-top:.15rem}
 .sample{font-size:.82rem;color:var(--ink-2);margin:1rem 0 0}.sample a{color:inherit}.lead{font-size:clamp(1.05rem,1.4vw,1.3rem);line-height:1.45;color:var(--ink-2);max-width:34rem;margin:1.4rem 0 0}
-.draw{padding:8rem 0}.draw .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:center}
-.draw .btn{background:var(--navy);color:var(--bone);border-color:var(--navy)}
-.card{border:1px solid var(--line);border-radius:6px;padding:1.8rem 2rem;background:#fff}
-.card .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.6rem}.card .hd h3{font-size:1.4rem;font-weight:600;margin:0;letter-spacing:-.02em}
-.card .hd span{font:600 .85rem var(--sans);color:var(--ink-2);cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
-.card ol{list-style:none;margin:0;padding:0}
-.card li{padding:1rem 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1.6rem 1fr;gap:.6rem;opacity:.55;transition:opacity .8s var(--ease)}.card li.on{opacity:1}
-.card li::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid rgba(31,42,68,.3);margin-top:.35rem;transition:background .3s,border-color .3s}.card li.on::before{background:var(--gold);border-color:var(--gold)}
-.card .t{margin:0;font-size:1rem;font-weight:600}.card .mono{font-family:var(--mono);font-size:.82rem;color:#4A5062;word-break:break-all;margin:.3rem 0 0}.card .mono.big{font-size:1.05rem;color:var(--ink)}
-.card .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:0 1.2rem;margin-top:.4rem}
-.card .picks div{display:flex;justify-content:space-between;align-items:center;padding:.4rem 0;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--ink-2)}
-.card .picks b{color:var(--ink);font-weight:600}.card .picks span:last-child{background:var(--gold);color:var(--navy);padding:.05rem .55rem;border-radius:999px;font-weight:700;font-size:.78rem}
-.card .end{border-top:1px solid var(--line);margin-top:.6rem;padding-top:1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;opacity:0;transition:opacity 1s var(--ease)}.card .end.on{opacity:1}
-.card .end strong{font-size:1.3rem;letter-spacing:-.02em}.card .end .ok{color:var(--ok);font-size:.9rem;font-weight:600}
 .promise{padding:2rem 0 8rem}.promise .row{display:grid;grid-template-columns:1fr 1fr;gap:3rem;padding:2rem 0;border-top:1px solid var(--line);align-items:baseline}.promise .row:last-child{border-bottom:1px solid var(--line)}
 .promise b{font-weight:500;font-size:1.9rem;letter-spacing:-.03em;line-height:1.05}.promise span{color:var(--ink-2);font-size:1.05rem;max-width:30rem}
 .invite{padding:8rem 0;background:var(--sand)}.invite .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
@@ -94,13 +80,11 @@ footer h4{margin:0 0 .8rem;font-size:.72rem;font-weight:600;letter-spacing:.18em
 .legal{background:var(--navy);color:rgba(255,253,245,.8);padding:1rem 0;font-size:.78rem}.legal a{color:inherit}.legal .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .js .rv{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .8s var(--ease)}.rv:nth-child(2){transition-delay:.08s}.rv:nth-child(3){transition-delay:.16s}.rv.in{opacity:1;transform:none}
 @media (max-width:900px){.scene{height:680vh}.cap .c.hero{align-self:start;padding-top:6.5rem}.acct{top:auto;bottom:6vh;width:min(300px,70vw);transform-origin:50% 100%}.panel .wrap{grid-template-columns:1fr}.panel .cell{border-left:0;border-top:1px solid var(--line);padding:1.4rem 0}.panel .cell:first-child{border-top:0}
- .draw .wrap,.invite .wrap,.promise .row{grid-template-columns:1fr}footer .top{grid-template-columns:1fr 1fr}.nav nav a:not(:nth-last-child(-n+2)){display:none}.card{padding:1.3rem}.card .picks{grid-template-columns:1fr}.cue{left:auto;right:1.2rem;transform:none;bottom:2.4rem}.cue span{display:none}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.card li,.card .end{opacity:1}}
+ .invite .wrap,.promise .row{grid-template-columns:1fr}footer .top{grid-template-columns:1fr 1fr}.nav nav a:not(:nth-last-child(-n+2)){display:none}.cue{left:auto;right:1.2rem;transform:none;bottom:2.4rem}.cue span{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.people .w{opacity:1;transform:none}}
 /* additions for the site build */
 .skip{position:absolute;left:-999px;top:0;z-index:60;background:var(--bone);color:var(--navy);padding:.6rem 1rem;border-radius:0 0 6px 0}.skip:focus{left:0}
 .lab.ink{color:var(--ink-2);opacity:1}.go{margin-top:2rem}.name .pc{margin:0}.name .ui span{display:block;font:400 1.15rem/1.2 "Instrument Serif",Georgia,serif;color:var(--bone);margin-top:.5rem}.name .ui i{font-size:.72rem}.name .ui i.dim{color:var(--bone-2)}
-.card .replay{font:600 .85rem var(--sans);color:var(--ink-2);background:none;border:0;cursor:pointer;min-height:44px;padding:0 .4rem}.card .shown{color:var(--ink-2);font-size:.9rem;margin-left:.6rem}
-.card[data-sample="1"] .ok{display:none}.card:not([data-sample="1"]) .sample{display:none}
 .nav nav a{min-height:44px;display:inline-flex;align-items:center}footer li a{min-height:44px;display:inline-flex;align-items:center}
 .tag .dot{color:var(--gold)}.tag .won{color:var(--bone-2)}
 .logo{min-height:44px}.sample a,.wl-form .fine a{display:inline-flex;align-items:center;min-height:44px}
@@ -120,3 +104,25 @@ footer h4{margin:0 0 .8rem;font-size:.72rem;font-weight:600;letter-spacing:.18em
 .number .p1{width:min(620px,56%)}.number .p2{width:min(560px,50%);margin:2rem 0 0 auto}.number .p3{width:min(640px,56%);margin:3rem 0 0 8%}
 .number .go{margin:3.5rem 0 0;display:flex;gap:1.2rem;flex-wrap:wrap;align-items:center;color:var(--bone-2)}.number .go a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;text-decoration:none;font-weight:600;color:var(--bone)}.number .go .arr{transition:transform .5s var(--ease)}.number .go a:hover .arr{transform:translateX(4px)}
 @media (max-width:900px){.number{padding:5rem 0 4rem}.number .p1,.number .p2,.number .p3{width:auto;margin:1.5rem 0 0}.number .pane{padding:1.4rem 1.2rem;font-size:.8rem}.name .big{width:200px;margin:-2rem 0 -1.5rem -2.2rem}.name .side.out .big{margin:-2rem 0 -1.5rem -2.2rem}}
+
+/* The people slide: the same dark as "The name" and the public number, so the statue belongs to the
+   same world as the engraving; its edges fade into the dark rather than sit in a frame. */
+.people{position:relative;background:#0B0F1A;color:var(--bone);padding:7rem 0;overflow:hidden}
+.people .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:4rem;align-items:center}
+.people .statue{margin:0 -1rem 0 calc(-1 * max(1.5rem,(100vw - 1200px)/2 + 1.5rem));position:relative}
+.people .statue img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 80%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 80%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 88%,transparent);mask-composite:intersect;filter:saturate(.95)}
+.people .lab{opacity:.6}
+.people h2.words{font:400 clamp(2.6rem,4.6vw,4.3rem)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;max-width:11em}
+.people .w{display:inline-block;opacity:0;transform:translateY(.5em) rotate(1.5deg);transition:opacity .7s var(--ease),transform .9s var(--ease)}
+.people .w.gold{color:var(--gold);font-style:italic}
+.people h2.in .w{opacity:1;transform:none}
+.people h2.in .w:nth-child(2){transition-delay:.08s}.people h2.in .w:nth-child(3){transition-delay:.16s}.people h2.in .w:nth-child(4){transition-delay:.24s}.people h2.in .w:nth-child(5){transition-delay:.34s}.people h2.in .w:nth-child(6){transition-delay:.44s}
+.people .lead{color:var(--bone-2);font-size:1.15rem;max-width:30rem;margin:1.4rem 0 2.2rem}
+.people .facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--linel)}
+.people .facts li{display:grid;grid-template-columns:2.4rem 1fr;gap:1rem;padding:1.15rem 0;border-bottom:1px solid var(--linel);align-items:baseline}
+.people .facts i{font:400 1.5rem/1 "Instrument Serif",Georgia,serif;color:var(--gold)}
+.people .facts p{margin:0;color:var(--bone-2);font-size:1.05rem}.people .facts b{color:var(--bone);font-weight:600}
+.people .facts li:nth-child(2){transition-delay:.1s}.people .facts li:nth-child(3){transition-delay:.2s}
+.people .link{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--linel)}
+.people .link:hover{border-color:var(--gold)}
+@media (max-width:900px){.people{padding:4rem 0 5rem}.people .wrap{grid-template-columns:1fr;gap:2rem}.people .statue{margin:0 -1.5rem}.people .statue img{mask-image:linear-gradient(180deg,#000 70%,transparent);-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent)}}
