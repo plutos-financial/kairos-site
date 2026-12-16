@@ -37,7 +37,7 @@
       <div class="vig" aria-hidden="true"></div>
       <div class="acct" id="acct" aria-hidden="true"><small>Your savings · example</small><b>$1,240.00</b><div class="row"><span>Next draw <b id="acctNext">this month</b></span><span>Entries <b>3,720</b></span></div></div>
       <div class="cap" id="cap">
-        <div class="c hero"><span class="lab">Prize-linked savings · An invite-only pilot</span><h1>Save money.<br />Every month, a draw.</h1><p>Your money stays yours. The interest it earns pays for the prizes. A public number picks the winners.</p><div class="cta"><a class="btn" href="#invite">Get an invite <svg class="arr" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn ghost" href="#number">Watch the last draw</a></div></div>
+        <div class="c hero"><span class="lab">Prize-linked savings · An invite-only pilot</span><h1>Save money.<br />Every month, a draw.</h1><p>Your money stays yours. The interest it earns pays for the prizes. A public number picks the winners.</p><div class="cta"><a class="btn" href="#invite">Get an invite</a><a class="btn ghost" href="#number">Watch the last draw</a></div></div>
         <div class="c low"><h2>This is your account.</h2><p>Money comes in from your bank and stays in your name. Take it out any day.</p></div>
         <div class="c low"><h2>The longer it stays, the more entries you get.</h2><p>Each ring is a draw your money has been through. More rings, more chances.</p></div>
         <div class="c low"><h2>Everyone saving here is in the draw.</h2><p>Each dot is one saver. The interest they all earn is the prize pot.</p></div>
@@ -125,7 +125,7 @@ ticket(i) = sha256(randomness + i) mod total_entries</div>
           <label for="wlPhone">Phone<input id="wlPhone" name="phone" type="tel" autocomplete="tel" maxlength="24" required /></label>
           <label for="wlAmount">How much would you start with? (optional)<select id="wlAmount" name="amount"><option value="">Choose one</option><option>$1–$50</option><option>$50–$250</option><option>$250–$1,000</option><option>More than $1,000</option></select></label>
           <label class="check"><input type="checkbox" name="texts" value="yes" /> Text me when it launches</label>
-          <button class="btn" type="submit" id="wlSubmit"><span id="wlSubmitText">Get an invite</span> <svg class="arr" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+          <button class="btn" type="submit" id="wlSubmit"><span id="wlSubmitText">Get an invite</span></button>
           <p class="err" id="wlError" role="alert"></p>
           <p class="fine">We only use this to contact you about Plutos, and we never sell it. <a href="./privacy.html">Privacy</a></p>
         </form>
