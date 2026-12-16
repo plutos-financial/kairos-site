@@ -37,26 +37,30 @@
       <div class="vig" aria-hidden="true"></div>
       <div class="acct" id="acct" aria-hidden="true"><small>Your savings · example</small><b>$1,240.00</b><div class="row"><span>Next draw <b id="acctNext">this month</b></span><span>Entries <b>3,720</b></span></div></div>
       <div class="cap" id="cap">
-        <div class="c hero"><span class="lab">Prize-linked savings · An invite-only pilot</span><h1>Save money.<br />Every month, a draw.</h1><p>Your savings stay yours. The interest everyone's savings earn pays for the prizes, and a public number picks who gets them.</p><div class="cta"><a class="btn" href="#invite">Get an invite <svg class="arr" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn ghost" href="#draw">Watch the last draw</a></div></div>
-        <div class="c low"><h2>This is your account.</h2><p>Money comes in from your bank and stays in your name. Take it out any day, with no penalty.</p></div>
-        <div class="c low"><h2>Every draw it stays through, it earns more entries.</h2><p>The rings are the draws your money has stayed for. Money you take out before a draw doesn't enter it.</p></div>
-        <div class="c low"><h2>Everyone saving here is in the picture.</h2><p>Each dot is a saver's own account. The interest all of them earn is the prize pot.</p></div>
-        <div class="c low"><h2>On the last day, a public number picks the winners.</h2><p><span id="capWins">Not one winner: each draw pays several prizes.</span> Entries are locked and fingerprinted first, then a random number no one at Plutos chose picks them.</p></div>
-        <div class="c low"><h2>Prizes land in the winners' savings.</h2><p>Added on top of what they saved. Next month, another draw, and everyone is in it again.</p></div>
+        <div class="c hero"><span class="lab">Prize-linked savings · An invite-only pilot</span><h1>Save money.<br />Every month, a draw.</h1><p>Your money stays yours. The interest it earns pays for the prizes. A public number picks the winners.</p><div class="cta"><a class="btn" href="#invite">Get an invite <svg class="arr" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn ghost" href="#draw">Watch the last draw</a></div></div>
+        <div class="c low"><h2>This is your account.</h2><p>Money comes in from your bank and stays in your name. Take it out any day.</p></div>
+        <div class="c low"><h2>The longer it stays, the more entries you get.</h2><p>Each ring is a draw your money has been through. More rings, more chances.</p></div>
+        <div class="c low"><h2>Everyone saving here is in the draw.</h2><p>Each dot is one saver. The interest they all earn is the prize pot.</p></div>
+        <div class="c low"><h2>On the last day, a public number picks the winners.</h2><p>Entries are locked first. Then a random number nobody at Plutos chose does the picking. <span id="capWins">Each draw pays several prizes.</span></p></div>
+        <div class="c low"><h2>Prizes land in the winners' savings.</h2><p>Added on top of what they saved. Next month, everyone is in again.</p></div>
         <div class="c low"><h2>Win or not, your money is never touched.</h2><p>What you put in is yours, every day. The draw can only add to it.</p></div>
       </div>
       <div class="prog" id="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="cue" aria-hidden="true">Scroll</div>
+      <div class="cue" id="cue" aria-hidden="true"><span>Scroll</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg></div>
     </div>
   </div>
 
-  <section class="name" id="name">
-    <span class="lab">The name</span>
-    <figure class="pc a"><img src="/src/media/plutus.jpg" alt="Plutus, the Greek god of wealth, pouring coins from a box. Hand-coloured engraving." width="890" height="1188" loading="lazy" /><span>Plutus</span></figure>
-    <h2>Named after the god who gave without looking.</h2>
-    <a class="pc b" href="https://app.winplutos.tech/draw"><div class="ui" aria-hidden="true"><div class="dots"></div></div><span>Watch the draw <svg class="arr" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+  <section class="name" id="name"><div class="wrap">
+    <span class="lab">Plutus, the god of wealth</span>
+    <h2>Money in. Money out.<br />Always yours.</h2>
+    <div class="flow">
+      <div class="side in rv"><span class="k">Money in</span><svg class="big" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 32h46M38 16l16 16-16 16"/></svg><p>From your bank into savings in your name. Every dollar is an entry in this month's draw.</p></div>
+      <figure class="pc a rv"><img src="/src/media/plutus.jpg" alt="Plutus, the Greek god of wealth, pouring coins from a box. Hand-coloured engraving." width="890" height="1188" loading="lazy" /><figcaption>Plutus gave without looking at who he gave to. Neither does the draw.</figcaption></figure>
+      <div class="side out rv"><span class="k">Money out</span><svg class="big" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 32h46M38 16l16 16-16 16"/></svg><p>Back to your bank any day, with no penalty. Prizes are added on top of what you saved.</p></div>
+    </div>
+    <p class="go"><a href="https://app.winplutos.tech/draw">Watch the draw <svg class="arr" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
     <span class="cred">Plutus: 19th-century hand-coloured engraving.</span>
-  </section>
+  </div></section>
 
   <div class="paper" id="paper">
     <div class="panel" id="panel" hidden><div class="wrap">
