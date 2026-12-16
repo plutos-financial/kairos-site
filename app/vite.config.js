@@ -33,6 +33,7 @@ function securityPolicy() {
     "https://api.cdp.coinbase.com", // Coinbase sign-in and sponsored transactions
     "https://cca-lite.coinbase.com", // the Coinbase SDK's error reporting
     origin(settings.moneyApi || ""),
+    origin(settings.appUrl || "https://app.winplutos.tech"), // the homepage reads the app's public draw feed
     settings.waitlistUrl ? "https://script.google.com https://script.googleusercontent.com" : "",
     local ? "http://localhost:8787 http://127.0.0.1:8545" : "",
   ];

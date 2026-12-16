@@ -1,370 +1,127 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="js">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Plutos · Save money. Win prizes.</title>
+  <title>Plutos · Save money. Every month, a draw.</title>
   <meta name="description" content="Plutos is prize-linked savings. The interest on everyone's savings is paid out as prizes in a monthly draw. Your deposit stays yours." />
-  <meta name="theme-color" content="#0A0A0B" />
+  <meta name="theme-color" content="#1F2A44" />
   <link rel="canonical" href="https://winplutos.tech/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://winplutos.tech/" />
   <meta property="og:image" content="https://winplutos.tech/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Plutos. Save money. Win prizes. Prize-linked savings." />
+  <meta property="og:image:alt" content="Plutos. Save money. Every month, a draw. Prize-linked savings." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" sizes="64x64" href="/src/media/plutos-icon.png" />
   <link rel="icon" type="image/svg+xml" href="/src/media/plutos-icon.svg" />
   <link rel="apple-touch-icon" href="/src/media/plutos-touch-icon.png" />
-  <meta property="og:title" content="Plutos · Save money. Win prizes." />
+  <meta property="og:title" content="Plutos · Save money. Every month, a draw." />
   <meta property="og:description" content="Prize-linked savings: the interest goes into a monthly prize draw, and your deposit stays yours." />
-  <!-- Decides before the first paint whether the opening plays. A file of its own because the page's
-       security policy allows no inline scripts. -->
-  <script src="./intro-gate.js"></script>
-  <link rel="stylesheet" href="/src/style.css" />
-  <link rel="stylesheet" href="/src/transitions.css" />
-  <link rel="stylesheet" href="/src/tokens.css" />
-  <link rel="stylesheet" href="/src/home.css" />
+  <link rel="stylesheet" href="/src/orbit.css" />
 </head>
-<body class="landing home">
-  <!-- The opening: shown only while <html> has "intro-on"; intro.js burns it away and removes it. -->
-  <div class="intro" id="intro" aria-hidden="true">
-    <div class="intro-lockup"><span class="intro-bird"></span><span class="intro-word">plutos</span></div>
-    <canvas class="intro-ash"></canvas>
+<body class="orbit">
+  <div class="grain" aria-hidden="true"></div>
+  <a class="skip" href="#name">Skip the opening</a>
+  <header class="nav" id="nav"><div class="wrap">
+    <a class="logo" href="./" aria-label="Plutos home"><img src="/src/media/plutos-juju.png" alt="" width="26" height="26" />plutos</a>
+    <nav aria-label="Main"><a href="#name">The name</a><a href="#draw">The draw</a><a href="#promise">Promises</a><a href="./how-it-works.html">How it works</a><a href="https://app.winplutos.tech/login">Sign in</a><a href="#invite">Get an invite</a></nav>
+  </div></header>
+
+  <!-- The opening: one screen pinned while you scroll, the camera pulling back from one account to everyone's,
+       then the draw picking the winners. orbit.js draws it; the words below are the captions. -->
+  <div class="scene" id="scene">
+    <div class="stage" id="stage">
+      <canvas id="z" aria-hidden="true"></canvas>
+      <div class="vig" aria-hidden="true"></div>
+      <div class="acct" id="acct" aria-hidden="true"><small>Your savings · example</small><b>$1,240.00</b><div class="row"><span>Next draw <b id="acctNext">this month</b></span><span>Entries <b>3,720</b></span></div></div>
+      <div class="cap" id="cap">
+        <div class="c hero"><span class="lab">Prize-linked savings · An invite-only pilot</span><h1>Save money.<br />Every month, a draw.</h1><p>Your savings stay yours. The interest everyone's savings earn pays for the prizes, and a public number picks who gets them.</p><div class="cta"><a class="btn" href="#invite">Get an invite <svg class="arr" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn ghost" href="#draw">Watch the last draw</a></div></div>
+        <div class="c low"><h2>This is your account.</h2><p>Money comes in from your bank and stays in your name. Take it out any day, with no penalty.</p></div>
+        <div class="c low"><h2>Every draw it stays through, it earns more entries.</h2><p>The rings are the draws your money has stayed for. Money you take out before a draw doesn't enter it.</p></div>
+        <div class="c low"><h2>Everyone saving here is in the picture.</h2><p>Each dot is a saver's own account. The interest all of them earn is the prize pot.</p></div>
+        <div class="c low"><h2>On the last day, a public number picks the winners.</h2><p><span id="capWins">Not one winner: each draw pays several prizes.</span> Entries are locked and fingerprinted first, then a random number no one at Plutos chose picks them.</p></div>
+        <div class="c low"><h2>Prizes land in the winners' savings.</h2><p>Added on top of what they saved. Next month, another draw, and everyone is in it again.</p></div>
+        <div class="c low"><h2>Win or not, your money is never touched.</h2><p>What you put in is yours, every day. The draw can only add to it.</p></div>
+      </div>
+      <div class="prog" id="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="cue" aria-hidden="true">Scroll</div>
+    </div>
   </div>
-  <a class="skip" href="#app">Skip to the app</a>
-  <header class="nav" id="nav">
-    <div class="nav-in">
-      <a class="brand" href="./" aria-label="Plutos home">
-        <img class="logo" src="/src/media/plutos-logo.png" alt="" width="532" height="140" />
-      </a>
-      <nav class="nav-links" aria-label="Main">
-        <a href="#draw">The draw</a>
-        <a href="#how">How it works</a>
-        <a href="#odds">Your chances</a>
-        <a href="#faq">Questions</a>
-        <a href="https://app.winplutos.tech/draw">Watch the draw</a>
-        <span class="nav-mark" id="navMark" aria-hidden="true"></span>
-      </nav>
-      <div class="nav-cta">
-        <a href="https://app.winplutos.tech/login" class="nav-signin">Sign in</a>
-        <a href="#waitlist" class="btn btn-primary btn-sm">Join the waitlist</a>
+
+  <section class="name" id="name">
+    <span class="lab">The name</span>
+    <figure class="pc a"><img src="/src/media/plutus.jpg" alt="Plutus, the Greek god of wealth, pouring coins from a box. Hand-coloured engraving." width="890" height="1188" loading="lazy" /><span>Plutus</span></figure>
+    <h2>Named after the god who gave without looking.</h2>
+    <figure class="pc b"><div class="ui" id="nameUi"><div class="dots"></div><span id="nameTitle">THE FIRST DRAW</span><b id="nameSum">is still to come</b><span id="nameK1">public number</span><i id="nameV1">arrives after the entries are locked</i><span id="nameK2">fingerprint</span><i id="nameV2" class="dim">published first, for anyone to check</i></div><span>The draw</span></figure>
+    <span class="cred">Plutus: 19th-century hand-coloured engraving.</span>
+  </section>
+
+  <div class="paper" id="paper">
+    <div class="panel" id="panel" hidden><div class="wrap">
+      <div class="cell"><small>Next draw</small><b id="pNext">–</b><div class="sub" id="pNextSub"></div></div>
+      <div class="cell"><small>Last draw</small><b id="pLast">–</b><div class="sub" id="pLastSub"></div></div>
+      <div class="cell"><small>Draws so far</small><b id="pCount">–</b><div class="sub">every one can be checked</div></div>
+    </div></div>
+
+    <section class="draw" id="draw"><div class="wrap">
+      <div><span class="lab rv ink">The draw</span><h2 class="rv">Nobody at Plutos picks the winners.</h2><p class="lead rv">Before each draw, everyone's entries are locked and a fingerprint of them is published. Then a public random number arrives and picks the winning entries. Anyone can open a past draw and redo the sum on their own device.</p><p class="rv go"><a class="btn" href="https://app.winplutos.tech/draw">Every draw <svg class="arr" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div>
+      <div class="card" id="card" data-sample="1"><div class="hd"><h3 id="cardTitle">A sample draw</h3><button type="button" class="replay" id="replay">Replay</button></div>
+        <ol>
+          <li><div><p class="t">Everyone's entries are locked</p><p class="mono" id="cardPrint" data-settle="c8f5637d594308c8c521704e2e1eaaa1971108a83d574d70596968937d35cda2"></p></div></li>
+          <li><div><p class="t">A public random number arrives</p><p class="mono big" id="cardRand" data-settle="7a1c0f5e9d2b4c6a8e1f3d5b7a9c2e4f6b8d0a1c3e5f7b9d2a4c6e8f0b1d3a5c"></p></div></li>
+          <li><div><p class="t">It picks the winning entries</p><div class="picks" id="picks">
+            <div><span>Entry <b data-settle="41,208,113"></b></span><span>$10.22</span></div><div><span>Entry <b data-settle="7,930,552"></b></span><span>$5.11</span></div><div><span>Entry <b data-settle="66,017,480"></b></span><span>$3.40</span></div>
+            <div><span>Entry <b data-settle="12,455,906"></b></span><span>$1.70</span></div><div><span>Entry <b data-settle="58,301,274"></b></span><span>$1.70</span></div><div><span>Entry <b data-settle="3,772,019"></b></span><span>$1.70</span></div>
+          </div></div></li>
+        </ol>
+        <div class="end"><div><strong id="cardTotal">18 prizes</strong> <span class="shown" id="cardShown">6 of 18 shown</span></div><span class="ok" id="cardOk">✓ Checked on this device</span></div>
+        <p class="sample" id="cardNote">A sample, with made-up numbers. Real draws are at <a href="https://app.winplutos.tech/draw">app.winplutos.tech/draw</a>, where your own device re-checks them.</p>
       </div>
-    </div>
-  </header>
+    </div></section>
 
-  <main>
-    <!-- First screen: the film, full width, with the words at its foot. Muted and looping, it plays only
-         while it is on screen (landing.js). -->
-    <section class="hero" id="top" aria-labelledby="heroTitle">
-      <video class="hero-film" id="film" muted loop playsinline preload="none" poster="/src/media/plutos-film-poster.jpg" aria-hidden="true" tabindex="-1">
-        <source src="/src/media/plutos-film.mp4" type="video/mp4" />
-        <source src="/src/media/plutos-film.webm" type="video/webm" />
-      </video>
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="wrap hero-in">
-        <div class="hero-copy">
-          <h1 id="heroTitle">Save money. Win prizes.</h1>
-          <p class="hero-text">Every month the interest on everyone's savings is paid out as prizes, and your deposit stays yours.</p>
-          <a href="#waitlist" class="hero-link">Join the waitlist <span class="hero-arrow" aria-hidden="true"></span></a>
-        </div>
-      </div>
-    </section>
+    <section class="promise" id="promise"><div class="wrap">
+      <div class="row rv"><b>What you put in is never touched.</b><span>Your deposit is yours every day, whether you win or not. Prizes come from interest and are added on top. Nobody's savings ever pay for a prize.</span></div>
+      <div class="row rv"><b>Yours to take out, any day.</b><span>Savers' money is kept apart from Plutos's own, in an account held only for savers. Withdraw to your bank whenever you like, with no penalty.</span></div>
+      <div class="row rv"><b>Nobody here picks the winners.</b><span>Entries are locked and fingerprinted before the public random number exists. Every draw can be re-checked by anyone.</span></div>
+      <div class="row rv"><b>One fee for everyone.</b><span>The same share of interest for every saver, whatever they save. No upsells.</span></div>
+    </div></section>
 
-    <!-- The product itself: two screens from the Plutos app, signed in to a demo account. -->
-    <section class="section" id="app" aria-labelledby="appTitle">
-      <div class="wrap split">
-        <div class="copy">
-          <h2 id="appTitle">Your savings, and every draw they're in.</h2>
-          <p>Deposit from your bank, watch the next draw come round, and see what you've won. Withdraw whenever you like.</p>
-          <ul class="points">
-            <li><h3>Start with $1</h3><p>There is no fee to deposit or to withdraw.</p></li>
-            <li><h3>Every dollar is an entry</h3><p>No tickets to buy. Your savings are your entries.</p></li>
-            <li><h3>Prizes land in your savings</h3><p>A prize is added to your balance and entered in the next draw.</p></li>
-          </ul>
-        </div>
-        <div class="screens">
-          <img class="screen" src="/src/media/app-home.png" alt="The Plutos app's home screen: savings of $3,707.91 inside a ring that shows the next draw is in 15 days, the chance of a prize this month, and Deposit and Withdraw buttons." width="800" height="1152" loading="lazy" />
-          <img class="screen" src="/src/media/app-draws.png" alt="The Plutos app's list of draws: draw 3, no prize; draw 2, you won $1.70; draw 1, you won $6.21." width="800" height="926" loading="lazy" />
-        </div>
-      </div>
-    </section>
-
-    <!-- The main thing: how a winner is picked, as something you can run. -->
-    <section class="section" id="draw" aria-labelledby="drawTitle">
-      <div class="wrap">
-        <div class="head">
-          <h2 id="drawTitle">Nobody at Plutos can pick the winner.</h2>
-          <p>Entries are locked and fingerprinted before the random number exists. Then a public number from drand decides, and anyone can check the result.</p>
-          <a class="link-go" href="https://app.winplutos.tech/draw">Watch the draw <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-
-        <div class="stage">
-          <ol class="draw-steps" id="drawSteps">
-            <li data-state="idle">
-              <span class="st-n" aria-hidden="true"><b>1</b><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-              <div>
-                <h3>Entries are locked</h3>
-                <p>7 savers and 47,000 entries. Nothing can be added or changed after this.</p>
-              </div>
-            </li>
-            <li data-state="idle">
-              <span class="st-n" aria-hidden="true"><b>2</b><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-              <div>
-                <h3>A fingerprint is published</h3>
-                <p>A short code that only these exact entries can produce.</p>
-                <code class="hash" id="drawPrint" hidden></code>
-              </div>
-            </li>
-            <li data-state="idle">
-              <span class="st-n" aria-hidden="true"><b>3</b><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-              <div>
-                <h3>The public number arrives</h3>
-                <p>It comes from drand, after the fingerprint. Plutos can't choose it.</p>
-                <code class="hash" id="drawNumber" hidden></code>
-              </div>
-            </li>
-            <li data-state="idle">
-              <span class="st-n" aria-hidden="true"><b>4</b><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-              <div>
-                <h3>The winner is worked out</h3>
-                <p>The number points at one entry. Anyone can redo the sum.</p>
-                <code class="hash" id="drawSum" hidden></code>
-              </div>
-            </li>
-          </ol>
-
-          <div class="board">
-            <p class="board-prize num"><span id="drawPrize">$1,000.00</span>
-              <span class="t-success-check" id="drawCheck" data-state="out" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-            </p>
-            <p class="board-text" id="drawText" role="status" aria-live="polite">One of 47,000 entries is about to win it. 6,000 of them are yours.</p>
-            <div class="line" aria-hidden="true">
-              <div class="line-track" id="drawTrack"><i style="flex:9"></i><i style="flex:5"></i><i class="you" style="flex:6"></i><i style="flex:12"></i><i style="flex:4"></i><i style="flex:8"></i><i style="flex:3"></i></div>
-              <span class="line-pin" id="drawPin"></span>
-            </div>
-            <ul class="line-key" aria-hidden="true">
-              <li><i class="you"></i>You</li>
-              <li><i></i>Six other savers</li>
-            </ul>
-            <button type="button" class="btn btn-primary" id="drawGo">Run a sample draw</button>
-            <p class="fine">A simplified sample. Here your browser makes up the number; in a real draw it comes from drand.</p>
-          </div>
-        </div>
-
-        <div class="trio">
-          <article>
-            <h3>Re-check any draw</h3>
-            <p>After a draw, anyone can take the published fingerprint and the drand number and work out the winners again.</p>
-          </article>
-          <article>
-            <h3>Records checked against the money</h3>
-            <p>Plutos's records are compared with the balance held at Stripe. Everything pauses if they don't match.</p>
-          </article>
-          <article>
-            <h3>Your bank password stays with your bank</h3>
-            <p>Money moves to and from a bank account in your name, through Stripe. Plutos never sees your bank password.</p>
-          </article>
+    <section class="invite" id="invite"><div class="wrap">
+      <div><span class="lab ink">Get an invite</span><h2>The pilot is small on purpose.</h2><p class="lead">We're inviting savers a few at a time while the first draws run. Leave your details and we'll write when your place is ready.</p><p class="sample">Already saving with Plutos? <a href="https://app.winplutos.tech/login">Sign in</a>.</p></div>
+      <div class="wl">
+        <form name="waitlist" id="waitlistForm" class="wl-form" method="POST" novalidate>
+          <input type="hidden" name="form-name" value="waitlist" />
+          <p hidden><label>Leave this empty <input name="bot-field" /></label></p>
+          <label for="wlName">Name<input id="wlName" name="name" type="text" autocomplete="name" maxlength="100" required /></label>
+          <label for="wlEmail">Email<input id="wlEmail" name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+          <label for="wlPhone">Phone<input id="wlPhone" name="phone" type="tel" autocomplete="tel" maxlength="24" required /></label>
+          <label for="wlAmount">How much would you start with? (optional)<select id="wlAmount" name="amount"><option value="">Choose one</option><option>$1–$50</option><option>$50–$250</option><option>$250–$1,000</option><option>More than $1,000</option></select></label>
+          <label class="check"><input type="checkbox" name="texts" value="yes" /> Text me when it launches</label>
+          <button class="btn" type="submit" id="wlSubmit"><span id="wlSubmitText">Get an invite</span> <svg class="arr" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+          <p class="err" id="wlError" role="alert"></p>
+          <p class="fine">We only use this to contact you about Plutos, and we never sell it. <a href="./privacy.html">Privacy</a></p>
+        </form>
+        <div class="wl-done" id="wlDone" hidden>
+          <h3 tabindex="-1" id="wlDoneTitle">You're on the list, <span id="wlFirst"></span>.</h3>
+          <p>We'll email you before Plutos opens in your state.</p>
         </div>
       </div>
-    </section>
+    </div></section>
 
-    <section class="section" id="how" aria-labelledby="howTitle">
-      <div class="wrap split">
-        <div class="copy">
-          <h2 id="howTitle">Your money stays yours. Prizes are added on top.</h2>
-          <ul class="points">
-            <li><h3>Your savings are always yours</h3><p>During the pilot they sit in an account at Stripe kept only for savers' money, apart from Plutos's own. Withdraw to your bank whenever you like.</p></li>
-            <li><h3>Only the interest goes into the draw</h3><p>Each month the interest your savings earn goes into the prize pool, after Plutos keeps 15% of it. Your deposit is never used for prizes.</p></li>
-            <li><h3>Prizes come back to savers</h3><p>Every prize is paid straight into the winner's savings, theirs to keep or withdraw.</p></li>
-          </ul>
-        </div>
-        <svg class="flow" id="flow" viewBox="0 0 560 250" role="img" aria-labelledby="flowTitle flowDesc">
-          <title id="flowTitle">Where the money goes</title>
-          <desc id="flowDesc">Your deposit goes from your bank into your savings. The interest goes to the monthly draw, and prizes come back into savings. Your deposit can go back to your bank at any time.</desc>
-          <path id="fDeposit" class="f-line" d="M130 64 H215" />
-          <path id="fInterest" class="f-line f-gold" d="M345 64 H430" />
-          <path id="fPrizes" class="f-line f-gold" d="M495 88 V150 H305 V88" />
-          <path id="fBack" class="f-line f-dash" d="M255 88 V206 H65 V88" />
-          <g class="f-node"><rect x="0.5" y="40.5" width="129" height="47" rx="6" /><text x="65" y="69">Your bank</text></g>
-          <g class="f-node"><rect x="215.5" y="40.5" width="129" height="47" rx="6" /><text x="280" y="69">Your savings</text></g>
-          <g class="f-node"><rect x="430.5" y="40.5" width="129" height="47" rx="6" /><text x="495" y="69">Monthly draw</text></g>
-          <text class="f-label" x="172" y="54">Deposit</text>
-          <text class="f-label" x="387" y="54">Interest</text>
-          <text class="f-label" x="400" y="142">Prizes</text>
-          <text class="f-label" x="160" y="228">Your deposit, whenever you want it</text>
-          <circle class="f-dot" r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#fDeposit" /></animateMotion></circle>
-          <circle class="f-dot f-gold" r="3.5"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite"><mpath href="#fInterest" /></animateMotion></circle>
-          <circle class="f-dot f-gold" r="3.5"><animateMotion dur="4.8s" begin="1.6s" repeatCount="indefinite"><mpath href="#fPrizes" /></animateMotion></circle>
-        </svg>
+    <footer>
+      <div class="wrap top">
+        <div><a class="logo" href="./" aria-label="Plutos home"><img src="/src/media/plutos-juju.png" alt="" width="26" height="26" />plutos</a><p>Prize-linked savings. Your money stays yours, its interest becomes the prizes, and a public number picks the winners.</p></div>
+        <div><h4>Product</h4><ul><li><a href="#draw">The draw</a></li><li><a href="https://app.winplutos.tech/draw">Every draw</a></li><li><a href="./how-it-works.html">How it works</a></li><li><a href="#invite">Get an invite</a></li></ul></div>
+        <div><h4>Company</h4><ul><li><a href="./case-study.html">How it's built</a></li><li><a href="https://app.winplutos.tech/login">Member sign in</a></li></ul></div>
+        <div><h4>Trust</h4><ul><li><a href="./security.html">Security</a></li><li><a href="./privacy.html">Privacy</a></li></ul></div>
       </div>
-    </section>
+      <div class="mega" aria-hidden="true"><canvas id="mega"></canvas><b>plutos</b></div>
+      <div class="legal"><div class="wrap"><span>© 2026 Plutos Savings, Inc. Patent pending. An invite-only pilot. Plutos is not a bank and savings are not FDIC insured.</span><span>The account in the pictures is an example.</span></div></div>
+    </footer>
+  </div>
 
-    <section class="section" id="odds" aria-labelledby="oddsTitle">
-      <div class="wrap split">
-        <div class="copy">
-          <h2 id="oddsTitle">Dollars that stay count for more.</h2>
-          <p>Every dollar is an entry. After 3 months it counts 1.5 times, after 6 months twice, and after a year three times. $1,000 kept for a year has 30 times the chances of a new $100.</p>
-        </div>
-        <div class="calc">
-          <p class="calc-amt num"><span class="t-digit-group" id="calcAmt">$500</span></p>
-          <input type="range" id="calcRange" min="0" max="19" step="1" value="9" aria-label="Amount saved" />
-          <div class="t-tabs kept" id="kept" role="radiogroup" aria-label="How long it stays in">
-            <span class="t-tabs-pill" aria-hidden="true"></span>
-            <button type="button" class="t-tab" role="radio" aria-checked="true" data-x="1">Just added</button>
-            <button type="button" class="t-tab" role="radio" aria-checked="false" data-x="1.5">3 months</button>
-            <button type="button" class="t-tab" role="radio" aria-checked="false" data-x="2">6 months</button>
-            <button type="button" class="t-tab" role="radio" aria-checked="false" data-x="3">A year</button>
-          </div>
-          <div class="calc-out">
-            <p><b class="num"><span class="t-digit-group" id="calcEntries">500</span></b>entries in every draw</p>
-            <p><b class="num"><span class="t-digit-group" id="calcBoost">5×</span></b>the chances of a new $100</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="compare" aria-labelledby="compareTitle">
-      <div class="wrap">
-        <div class="head">
-          <h2 id="compareTitle">Lottery money is gone. Plutos savings are still yours.</h2>
-        </div>
-        <div class="table-wrap">
-          <table class="compare">
-            <thead>
-              <tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col" class="k">Plutos</th><th scope="col">Savings account</th><th scope="col">Lottery ticket</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">You keep the money you put in</th><td class="k"><span class="yes" role="img" aria-label="Yes"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td><td><span class="yes" role="img" aria-label="Yes"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td><td><span class="no" role="img" aria-label="No"><svg class="ico" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></span></td></tr>
-              <tr><th scope="row">A chance to win a big prize</th><td class="k"><span class="yes" role="img" aria-label="Yes"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td><td><span class="no" role="img" aria-label="No"><svg class="ico" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></span></td><td><span class="yes" role="img" aria-label="Yes"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr>
-              <tr><th scope="row">Take your money out anytime</th><td class="k"><span class="yes" role="img" aria-label="Yes"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td><td><span class="yes" role="img" aria-label="Yes"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td><td><span class="no" role="img" aria-label="No"><svg class="ico" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></span></td></tr>
-              <tr><th scope="row">Free to take part</th><td class="k"><span class="yes" role="img" aria-label="Yes"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td><td><span class="yes" role="img" aria-label="Yes"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td><td><span class="no" role="img" aria-label="No"><svg class="ico" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></span></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="why" aria-labelledby="whyTitle">
-      <div class="wrap split">
-        <p class="why-num num">$104.7B<span>spent on U.S. lottery tickets in fiscal 2024</span></p>
-        <div class="copy">
-          <h2 id="whyTitle">22 million people in the U.K. already save this way.</h2>
-          <p>Lottery tickets are popular because a small amount could change your life. But the money spent on them is gone.</p>
-          <p>In the U.K., more than 22 million people use Premium Bonds instead, a government savings product that pays out prizes and never touches the amount saved. Plutos brings that idea to the U.S.</p>
-          <a class="link-go" href="./how-it-works.html">Read how Plutos works <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="faq" aria-labelledby="faqTitle">
-      <div class="wrap split top">
-        <div class="copy">
-          <h2 id="faqTitle">Questions people ask first.</h2>
-          <p>There is more detail on the <a href="./how-it-works.html">How it works</a> page.</p>
-        </div>
-        <div class="faq">
-          <div class="t-acc" data-open="false">
-            <h3><button type="button" class="t-acc-head" aria-expanded="false" aria-controls="faq1">Can I lose the money I put in?<span class="t-acc-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3>
-            <div class="t-acc-panel" id="faq1"><div class="t-acc-panel-inner"><p>Prizes are paid only from interest, never from deposits, so the amount you save stays the same whether you win or not. Plutos is not a bank, and your savings are not FDIC insured. We set out every risk in writing before you deposit.</p></div></div>
-          </div>
-          <div class="t-acc" data-open="false">
-            <h3><button type="button" class="t-acc-head" aria-expanded="false" aria-controls="faq2">How are winners picked?<span class="t-acc-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3>
-            <div class="t-acc-panel" id="faq2"><div class="t-acc-panel-inner"><p>Each draw uses a public random number from drand. Entries are locked and their fingerprint is published before that number exists, so the result can't be steered and anyone can re-check it. Your chances depend on how much you've saved, how long it was saved that month, and how long it has stayed in: dollars kept in for 3 months or more count up to three times.</p></div></div>
-          </div>
-          <div class="t-acc" data-open="false">
-            <h3><button type="button" class="t-acc-head" aria-expanded="false" aria-controls="faq3">How big are the prizes?<span class="t-acc-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3>
-            <div class="t-acc-panel" id="faq3"><div class="t-acc-panel-inner"><p>The prize pool is the interest that everyone's savings earn in a month. Plutos keeps 15% of the interest and the rest is paid out as prizes. The more people save, the bigger the prizes.</p></div></div>
-          </div>
-          <div class="t-acc" data-open="false">
-            <h3><button type="button" class="t-acc-head" aria-expanded="false" aria-controls="faq4">How do I add and withdraw money?<span class="t-acc-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3>
-            <div class="t-acc-panel" id="faq4"><div class="t-acc-panel-inner"><p>By bank transfer. You link a bank account in your name, confirm your identity once, and deposit from that account through Stripe; a transfer usually takes a few business days to settle. You can withdraw at any time, back to the same account. Interest on money you take out before the month's draw isn't entered in it.</p></div></div>
-          </div>
-          <div class="t-acc" data-open="false">
-            <h3><button type="button" class="t-acc-head" aria-expanded="false" aria-controls="faq5">When can I sign up?<span class="t-acc-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3>
-            <div class="t-acc-panel" id="faq5"><div class="t-acc-panel-inner"><p>Plutos is running a small, invite-only pilot. Join the waitlist and we'll let you know when it opens in your state. The <a href="./app.html">demo</a> is a separate test edition that uses test money and works differently from the pilot described here.</p></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="waitlist" aria-labelledby="wlTitle">
-      <div class="wrap split top">
-        <div class="copy">
-          <h2 id="wlTitle">Get an invite when Plutos opens in your state.</h2>
-          <p>Plutos is an invite-only pilot for now. Leave your details and we'll email you when there is a place for you.</p>
-          <span class="engraving" aria-hidden="true"></span>
-        </div>
-
-        <div class="wl">
-          <form name="waitlist" id="waitlistForm" class="wl-form" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-            <input type="hidden" name="form-name" value="waitlist" />
-            <p hidden><label>Leave this empty <input name="bot-field" /></label></p>
-
-            <div class="field t-input-wrap">
-              <label for="wlName">Name</label>
-              <div class="t-input"><input id="wlName" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="wlNameErr" /></div>
-              <p class="t-error-msg" id="wlNameErr">Please enter your name.</p>
-            </div>
-            <div class="field t-input-wrap">
-              <label for="wlEmail">Email</label>
-              <div class="t-input"><input id="wlEmail" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="wlEmailErr" /></div>
-              <p class="t-error-msg" id="wlEmailErr">Please enter a valid email address.</p>
-            </div>
-            <div class="field t-input-wrap">
-              <label for="wlPhone">Phone</label>
-              <div class="t-input"><input id="wlPhone" name="phone" type="tel" autocomplete="tel" maxlength="24" required aria-describedby="wlPhoneErr" /></div>
-              <p class="t-error-msg" id="wlPhoneErr">Please enter a phone number with its area code.</p>
-            </div>
-            <div class="field">
-              <label for="wlAmount">How much would you start with? (optional)</label>
-              <div class="t-input"><select id="wlAmount" name="amount">
-                <option value="">Choose one</option>
-                <option>$1–$50</option>
-                <option>$50–$250</option>
-                <option>$250–$1,000</option>
-                <option>More than $1,000</option>
-              </select></div>
-            </div>
-            <label class="check"><input type="checkbox" name="texts" value="yes" /> Text me when it launches</label>
-
-            <button type="submit" class="btn btn-primary btn-block" id="wlSubmit"><span class="spinner" hidden></span><span id="wlSubmitText">Join the waitlist</span></button>
-            <p class="form-error" id="wlError" role="alert"></p>
-            <p class="fine">We only use this to contact you about Plutos, and we never sell it. <a href="./privacy.html">Privacy</a></p>
-          </form>
-
-          <div class="wl-done" id="wlDone" hidden>
-            <span class="t-success-check done-check" id="wlCheck" data-state="out" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-            <h3 tabindex="-1" id="wlDoneTitle">You're on the list, <span id="wlFirst"></span>.</h3>
-            <p>We'll email you before Plutos opens in your state. In the meantime you can try the demo, which uses test money.</p>
-            <a href="./app.html" class="btn btn-quiet">Try the demo</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap foot">
-      <div class="foot-brand">
-        <a class="brand" href="./" aria-label="Plutos home"><img class="logo" src="/src/media/plutos-logo.png" alt="" width="532" height="140" /></a>
-        <p>© 2026 Plutos Savings, Inc. Patent pending. Plutos is an invite-only pilot. It is not a bank and is not FDIC insured. Stripe and drand are independent of Plutos and do not endorse it. The app screens show a demo account. The demo runs on a test network with test money.</p>
-      </div>
-      <nav class="foot-links" aria-label="Footer">
-        <a href="./how-it-works.html">How it works</a>
-        <a href="./app.html">Demo</a>
-        <a href="./draws.html">Draws</a>
-        <a href="#waitlist">Waitlist</a>
-        <a href="./security.html">Security</a>
-        <a href="./case-study.html">How it's built</a>
-        <a href="./privacy.html">Privacy</a>
-        <a href="https://app.winplutos.tech/login">Member sign in</a>
-      </nav>
-    </div>
-  </footer>
-
-  <script type="module" src="/src/intro.js"></script>
-  <script type="module" src="/src/landing.js"></script>
+  <script type="module" src="/src/orbit.js"></script>
 </body>
 </html>
