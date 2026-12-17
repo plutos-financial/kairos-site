@@ -5,44 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>How Plutos works</title>
   <meta name="description" content="How Plutos works: where your money goes, where the prizes come from, how a public random number picks the winners, and what to know before you save." />
-  <meta name="theme-color" content="#070A14" />
+  <meta name="theme-color" content="#FFFDF5" />
   <link rel="canonical" href="https://winplutos.tech/how-it-works.html" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://winplutos.tech/how-it-works.html" />
   <meta property="og:image" content="https://winplutos.tech/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Plutos. Save money. Win prizes. Prize-linked savings." />
+  <meta property="og:image:alt" content="Plutos. Saving that gives something back. Prize-linked savings." />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/src/media/plutos-icon-32.png" />
   <link rel="icon" type="image/png" sizes="64x64" href="/src/media/plutos-icon.png" />
-  <link rel="icon" type="image/svg+xml" href="/src/media/plutos-icon.svg" />
   <link rel="apple-touch-icon" href="/src/media/plutos-touch-icon.png" />
   <meta property="og:title" content="How Plutos works" />
   <meta property="og:description" content="Your money earns interest, the interest is pooled, and once a month it's paid out as prizes. Your deposit is never used for prizes." />
-  <link rel="stylesheet" href="/src/style.css" />
-  <link rel="stylesheet" href="/src/landing.css" />
-  <link rel="stylesheet" href="/src/explain.css" />
-  <link rel="stylesheet" href="/src/brand.css" />
+  <link rel="stylesheet" href="/src/page.css" />
 </head>
-<body class="landing explain">
-  <header class="nav" id="nav">
-    <div class="nav-in">
-      <a class="brand" href="./" aria-label="Plutos home">
-        <img class="logo logo-white" src="/src/media/plutos-logo.png" alt="" width="532" height="140" /><img class="logo logo-navy" src="/src/media/plutos-logo-navy.png" alt="" width="532" height="140" />
-      </a>
-      <nav class="nav-links" aria-label="Main">
-        <a href="./#draw">The draw</a>
-        <a href="./#how">How it works</a>
-        <a href="./#odds">Your chances</a>
-        <a href="./#faq">Questions</a>
-        <a href="https://app.winplutos.tech/draw">Watch the draw</a>
-      </nav>
-      <div class="nav-cta">
-        <a href="https://app.winplutos.tech/login" class="nav-signin">Sign in</a>
-        <a href="./#waitlist" class="btn btn-primary btn-sm">Join the waitlist</a>
-      </div>
-    </div>
-  </header>
+<body>
+  <header class="nav" id="nav"><div class="wrap">
+    <a class="logo" href="./" aria-label="Plutos home"><img src="/src/media/plutos-juju.png" alt="" width="26" height="26" />plutos</a>
+    <nav aria-label="Main"><a href="./#name">The name</a><a href="./#number">The draw</a><a href="./#promise">Promises</a><a href="./how-it-works.html">How it works</a><a href="https://app.winplutos.tech/login">Sign in</a><a href="./#invite">Get an invite</a></nav>
+  </div></header>
 
   <main class="ex">
     <header class="ex-head wrap-narrow">
@@ -170,7 +153,7 @@
       </details>
       <details>
         <summary>Who's behind Plutos?</summary>
-        <p>Plutos Savings, Inc., a small team running Plutos as an invite-only pilot. Join the <a href="./#waitlist">waitlist</a> and we'll keep you posted.</p>
+        <p>Plutos Savings, Inc., a small team running Plutos as an invite-only pilot. Join the <a href="./#invite">waitlist</a> and we'll keep you posted.</p>
       </details>
       <details>
         <summary>Can I try it without an invite?</summary>
@@ -181,28 +164,20 @@
     <section class="ex-end wrap-narrow">
       <h2>Ready when you are</h2>
       <div class="cta-row">
-        <a href="./#waitlist" class="btn btn-primary btn-lg">Join the waitlist</a>
-        <a href="./app.html" class="btn btn-ghost btn-lg">Try the demo</a>
+        <a href="./#invite" class="btn">Join the waitlist</a>
+        <a href="./app.html" class="btn ghost">Try the demo</a>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap foot">
-      <div class="foot-brand">
-        <a class="brand" href="./" aria-label="Plutos home"><img class="logo" src="/src/media/plutos-logo.png" alt="" width="532" height="140" /></a>
-        <p>© 2026 Plutos Savings, Inc. Patent pending. Plutos is an invite-only pilot. It is not a bank and is not FDIC insured. Stripe and drand are independent of Plutos and do not endorse it. The demo runs on a test network with test money.</p>
-      </div>
-      <nav class="foot-links" aria-label="Footer">
-        <a href="./">Home</a>
-        <a href="./app.html">Demo</a>
-        <a href="./draws.html">Draws</a>
-        <a href="./security.html">Security</a>
-        <a href="./case-study.html">How it's built</a>
-        <a href="./privacy.html">Privacy</a>
-        <a href="https://app.winplutos.tech/login">Member sign in</a>
-      </nav>
+  <footer>
+    <div class="wrap top">
+      <div><a class="logo" href="./" aria-label="Plutos home"><img src="/src/media/plutos-juju.png" alt="" width="26" height="26" />plutos</a><p>Prize-linked savings. Your money stays yours, its interest becomes the prizes, and a public number picks the winners.</p></div>
+      <div><h4>Product</h4><ul><li><a href="./#number">The draw</a></li><li><a href="https://app.winplutos.tech/draw">Every draw</a></li><li><a href="./how-it-works.html">How it works</a></li><li><a href="./#invite">Get an invite</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="./case-study.html">How it's built</a></li><li><a href="https://app.winplutos.tech/login">Member sign in</a></li></ul></div>
+      <div><h4>Trust</h4><ul><li><a href="./security.html">Security</a></li><li><a href="./privacy.html">Privacy</a></li></ul></div>
     </div>
+    <div class="legal"><div class="wrap"><span>© 2026 Plutos Savings, Inc. Patent pending. An invite-only pilot. Plutos is not a bank and savings are not FDIC insured.</span><span>Stripe and drand are independent of Plutos and do not endorse it.</span></div></div>
   </footer>
   <script type="module" src="/src/fresh.js"></script>
 </body>
