@@ -71,7 +71,7 @@ function drawField(cv, cam, t) {
 
 // ------------------------------------------------------------------ the scene: scroll progress k in [0,1] drives the camera and the captions
 const lenis = calm ? null : new Lenis({ duration: 1.2, easing: (u) => Math.min(1, 1.001 - Math.pow(2, -10 * u)), smoothWheel: true });
-const scene = $("scene"), cv = $("z"), acct = $("acct"), nav = $("nav"), paper = $("paper"), people = $("people"), stage = $("stage"), cue = $("cue");
+const scene = $("scene"), cv = $("z"), acct = $("acct"), nav = $("nav"), paper = $("paper"), people = $("people"), stage = $("stage"), cue = $("cue"), promos = $("promos");
 const caps = [...document.querySelectorAll("#cap .c")], prog = [...document.querySelectorAll("#prog i")];
 const CH = [[0, 0.12], [0.12, 0.26], [0.26, 0.4], [0.4, 0.54], [0.54, 0.72], [0.72, 0.84], [0.84, 1]];
 const youW = world(YOU.r, YOU.c), winW = world(WIN.r, WIN.c);
@@ -106,7 +106,9 @@ function cameraAt(k) {
   const f = ss(0.72, 0.8, k) * (1 - ss(0.86, 0.96, k));
   const side = innerWidth > 900 ? ((1 - ss(0.1, 0.26, k)) * (innerWidth * 0.24)) / (z * SP) : 0;
   // desktop: the card rises a little at the end; phones: the account's dot sits under the card at the foot of the screen
-  const lift = innerWidth > 900 ? (ss(0.88, 0.99, k) * (innerHeight * 0.13)) / (z * SP) : (-(1 - ss(0.05, 0.2, k)) * (innerHeight * 0.33)) / (z * SP);
+  // desktop: the podium stands low on the opening screen (the god above it), so the account's dot starts lower too
+  const low = innerWidth > 900 ? (1 - ss(0.05, 0.2, k)) * 0.17 : 0;
+  const lift = innerWidth > 900 ? (ss(0.88, 0.99, k) * (innerHeight * 0.13) - low * innerHeight) / (z * SP) : (-(1 - ss(0.05, 0.2, k)) * (innerHeight * 0.33)) / (z * SP);
   const focus = [lerp(youW[0], winW[0], f) - side, lerp(youW[1], winW[1], f) + lift];
   const wave = k > 0.56 && k < 0.72 ? ((k - 0.56) / 0.16) * 14 : -1;
   const pickAt = (d) => (k > 0.58 ? Math.max(0, (k - 0.58 - (d / 14) * 0.11) / 0.08) : 0);
@@ -121,7 +123,7 @@ function frame() {
   const sk = ss(0.03, 0.14, k) * (1 - ss(0.88, 0.99, k)); const s = Math.max(0.02, 1 - sk), o = 1 - ss(0.07, 0.13, k) + ss(0.9, 0.97, k);
   const sideP = innerWidth > 900 ? (1 - ss(0.1, 0.26, k)) * 24 : 0;
   let hideCard = false;
-  if (innerWidth > 900) { acct.style.left = 50 + sideP + "%"; acct.style.top = 50 - 13 * ss(0.88, 0.99, k) + "%"; acct.style.transform = `translate(-50%,-50%) scale(${s})`; }
+  if (innerWidth > 900) { acct.style.left = 50 + sideP + "%"; acct.style.top = 50 + 17 * (1 - ss(0.05, 0.2, k)) - 13 * ss(0.88, 0.99, k) + "%"; acct.style.transform = `translate(-50%,-50%) scale(${s})`; }
   else { // phones: the card sits under the words (orbit.css), and comes back at the top of the last screen
     const end = ss(0.86, 0.99, k) > 0; acct.style.left = "50%"; acct.style.top = end ? "14%" : "auto"; acct.style.bottom = end ? "auto" : ""; acct.style.transform = `translate(-50%,0) scale(${s})`; hideCard = !end && !roomForCard;
   } const co = hideCard ? 0 : o; acct.style.opacity = co; acct.style.visibility = co > 0.01 ? "visible" : "hidden";
@@ -130,6 +132,7 @@ function frame() {
     const v = i === 0 ? 1 - ss(b - 0.04, b, k) : i === caps.length - 1 ? ss(a, a + w, k) : ss(a, a + w, k) * (1 - ss(b - w, b, k));
     c.style.opacity = v; c.style.visibility = v > 0.01 ? "visible" : "hidden"; c.style.filter = v > 0.995 ? "none" : `blur(${(1 - v) * 3}px)`; c.style.transform = `translateY(${(1 - v) * 10}px)`; c.style.pointerEvents = v > 0.5 && i === 0 ? "auto" : "none";
   });
+  promos.style.opacity = caps[0].style.opacity; promos.style.pointerEvents = "none";
   prog.forEach((p, i) => { const [a, b] = CH[i]; p.style.setProperty("--k", clamp((k - a) / (b - a))); });
   const showTags = k > 0.63 && k < 0.84;
   tags.forEach((t, i) => {

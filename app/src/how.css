@@ -1,0 +1,61 @@
+/* How it works: the homepage's look (orbit.css) carried onto a reading page. A dark opening like "The name",
+   then the cream pages with one topic per row. Colours and fonts come from orbit.css only. */
+.how .hw-head{background:#0B0F1A;color:var(--bone);padding:10rem 0 5rem}
+.how .hw-head .lab{opacity:.6}
+.how .hw-head h1{font:400 clamp(2.6rem,5vw,4.6rem)/1.05 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;max-width:13em}
+.how .hw-head .lede{margin:1.6rem 0 0;max-width:36rem;font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.5;color:var(--bone-2)}
+.how .toc{display:flex;flex-wrap:wrap;gap:.2rem 1.8rem;margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--linel);font-size:.92rem}
+.how .toc a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;color:var(--bone-2);transition:color .4s}
+.how .toc a:hover{color:var(--bone)}
+
+.how .topic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:3rem;padding:4.5rem 0;border-top:1px solid var(--line);scroll-margin-top:5rem}
+.how .topic:first-child{border-top:0}
+.how .topic h2{font-size:clamp(1.7rem,2.6vw,2.3rem);position:sticky;top:6rem;align-self:start}
+.how .body{max-width:40rem;color:var(--ink-2);font-size:1.05rem}
+.how .body > p{margin:0 0 1.1rem}.how .body > p:last-child{margin-bottom:0}
+.how .body b{color:var(--ink);font-weight:600}
+.how .body a{color:var(--ink)}
+
+/* where a deposit goes: one line from bank to draw day */
+.how .steps{list-style:none;margin:1.4rem 0 0;padding:0;border-left:1.5px solid var(--line)}
+.how .steps li{position:relative;padding:0 0 1.5rem 1.6rem}
+.how .steps li::before{content:"";position:absolute;left:-6px;top:.45rem;width:10px;height:10px;border-radius:50%;background:var(--bg);border:1.5px solid var(--navy)}
+.how .steps li.end{padding-bottom:0}.how .steps li.end::before{background:var(--gold);border-color:var(--gold)}
+.how .steps b{display:block;color:var(--ink);font-weight:600;margin-bottom:.2rem}
+
+/* an example month, set like a statement */
+.how .receipt{margin:1.6rem 0;padding:1.6rem 1.8rem;background:var(--sand);border:1px solid var(--line)}
+.how .receipt .rt{margin:0 0 .8rem;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.how .receipt .row{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-top:1px solid var(--line);color:var(--ink-2)}
+.how .receipt .row b{font-weight:500;color:var(--ink);white-space:nowrap}
+.how .receipt .row.total{border-top:1.5px solid var(--navy);color:var(--ink)}.how .receipt .row.total b{font-size:1.5rem;letter-spacing:-.03em}
+.how .receipt small{display:block;font-size:.82rem;color:var(--ink-2)}
+.how .receipt .foot{margin:.9rem 0 0;font-size:.85rem}
+
+.how .qa{padding:1.2rem 0;border-top:1px solid var(--line)}.how .qa:first-child{border-top:0;padding-top:0}
+.how .qa h3{margin:0 0 .4rem;font-size:1.15rem;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.how .qa p{margin:0}
+
+.how .honest{list-style:none;margin:0;padding:0}
+.how .honest li{padding:1rem 0;border-top:1px solid var(--line)}.how .honest li:first-child{border-top:0;padding-top:0}
+
+.how details{border-top:1px solid var(--line)}.how details:last-child{border-bottom:1px solid var(--line)}
+.how summary{list-style:none;cursor:pointer;min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 0;font-weight:600;color:var(--ink)}
+.how summary::-webkit-details-marker{display:none}
+.how summary::after{content:"+";font-weight:400;font-size:1.4rem;line-height:1;color:var(--ink-2);transition:transform .4s var(--ease)}
+.how details[open] summary::after{transform:rotate(45deg)}
+.how details p{margin:0 0 1.2rem}
+
+.how .ask{padding:6rem 0;background:var(--sand)}
+.how .ask .wrap{display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
+.how .ask h2{font:400 clamp(2.2rem,3.6vw,3.2rem)/1.08 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+.how .ask .lead{margin-top:.8rem}
+.how .ask .btn{background:var(--navy);color:var(--bone);border-color:var(--navy);--mark:var(--navy)}
+
+@media (max-width:900px){
+  .how .hw-head{padding:7.5rem 0 3.5rem}
+  .how .topic{grid-template-columns:1fr;gap:1.2rem;padding:3rem 0}
+  .how .topic h2{position:static}
+  .how .receipt{padding:1.2rem}
+  .how .ask{padding:4rem 0}
+}
