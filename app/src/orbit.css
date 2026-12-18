@@ -134,6 +134,23 @@ footer h4{margin:0 0 .8rem;font-size:.72rem;font-weight:600;letter-spacing:.18em
 .people .link:hover{border-color:var(--gold)}
 @media (max-width:900px){.people{padding:4rem 0 5rem}.people .wrap{grid-template-columns:1fr;gap:2rem}.people .statue{margin:0 -1.5rem}.people .statue img{mask-image:linear-gradient(180deg,#000 70%,transparent);-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent)}}
 
+/* iPhone and iPad. --tb is the height of Safari's toolbar: the stage is as tall as the screen with the toolbar
+   hidden, so anything pinned to its foot is lifted by --tb to stay visible while the toolbar is showing. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,.btn{-webkit-tap-highlight-color:transparent}
+:root{--tb:0px}
+@supports (height:100svh){:root{--tb:calc(100lvh - 100svh)}}
+.wrap{width:min(1200px,calc(100% - 3rem - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)))}
+.nav{padding-top:env(safe-area-inset-top,0px)}
+.acct{pointer-events:none}
+.prog{bottom:calc(2rem + var(--tb) + env(safe-area-inset-bottom,0px))}
+.cue{bottom:calc(3.4rem + var(--tb) + env(safe-area-inset-bottom,0px))}
+.cap .c.low{padding-bottom:calc(9vh + var(--tb))}
+@media (max-width:900px){.acct{bottom:calc(3vh + var(--tb) + env(safe-area-inset-bottom,0px))}.cue{bottom:calc(2.4rem + var(--tb) + env(safe-area-inset-bottom,0px))}}
+/* Touch screens: no film grain (a blended full-screen layer makes Safari repaint the page on every scroll frame),
+   no blur on the captions, and no hover effects left stuck after a tap. */
+@media (hover:none){.grain{display:none}.cap .c{filter:none!important;will-change:opacity,transform}
+ .btn:hover,.btn:hover .arr,.name .go a:hover .arr,.number .go a:hover .arr,.name .pc:hover img{transform:none}}
 
 /* ---------------------------------------------------------------- the hero as in the December mockup: a serif headline,
    gold for the one action, and Plutus standing on a stone podium whose face is the account card. The statue, the
@@ -143,10 +160,10 @@ footer h4{margin:0 0 .8rem;font-size:.72rem;font-weight:600;letter-spacing:.18em
 .nav.light nav .invite-btn{background:var(--navy);color:var(--bone)}
 .cap .c.hero h1{font:400 clamp(3rem,6.2vw,6rem)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.015em}
 .cap .c.hero .btn:not(.ghost){background:var(--gold);border-color:var(--gold);color:var(--navy);--mark:var(--gold)}.cap .c.hero .btn:not(.ghost):hover{background:var(--gold-2);border-color:var(--gold-2)}
-.promos{position:absolute;left:0;right:0;bottom:4.6rem;margin:0;padding:0 1.5rem;list-style:none;display:flex;justify-content:space-between;gap:1.5rem;width:min(1200px,calc(100% - 3rem));margin:0 auto;font-size:.95rem;color:var(--bone);transition:opacity .3s}
+.promos{position:absolute;left:0;right:0;bottom:calc(4.6rem + var(--tb) + env(safe-area-inset-bottom,0px));margin:0;padding:0 1.5rem;list-style:none;display:flex;justify-content:space-between;gap:1.5rem;width:min(1200px,calc(100% - 3rem));margin:0 auto;font-size:.95rem;color:var(--bone);transition:opacity .3s}
 .promos li{display:flex;align-items:center;gap:.6rem}.promos li::before{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23E2A93A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M2.5 8.5l3.5 3.5 7.5-8'/></svg>") center/contain no-repeat}
 @media (min-width:901px){
- .cue{left:auto;right:1.5rem;transform:none;bottom:2rem}.cue span{display:none}
+ .cue{left:auto;right:1.5rem;transform:none;bottom:calc(2rem + var(--tb) + env(safe-area-inset-bottom,0px))}.cue span{display:none}
  .acct{width:min(420px,82vw);aspect-ratio:1.55;border-radius:2px;background:linear-gradient(180deg,#FFFDF5,#F3EDDC);box-shadow:0 60px 80px -40px rgba(0,0,0,.7)}
  /* the cornice: a stone ledge the god stands on, just wider than the card */
  .acct::before{content:"";position:absolute;left:-6%;right:-6%;top:-14px;height:14px;background:linear-gradient(180deg,#F6F0DF,#D9CFB5);box-shadow:0 1px 0 rgba(31,42,68,.25)}

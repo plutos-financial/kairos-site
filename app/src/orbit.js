@@ -89,6 +89,18 @@ function labelTags() {
 }
 labelTags();
 
+// Small phones (iPhone SE, mini): with Safari's toolbar showing there is no room for the example card under the
+// opening buttons, so it is left out there rather than covering them. It still appears on the last screen.
+let roomForCard = true;
+function measureCard() {
+  if (innerWidth > 900) { roomForCard = true; return; }
+  const cta = document.querySelector("#cap .c.hero .cta"); if (!cta) return;
+  const was = [acct.style.top, acct.style.bottom]; acct.style.top = "auto"; acct.style.bottom = "";
+  roomForCard = acct.offsetTop >= cta.getBoundingClientRect().bottom - stage.getBoundingClientRect().top + 10;
+  [acct.style.top, acct.style.bottom] = was;
+}
+measureCard(); addEventListener("resize", measureCard); document.fonts?.ready.then(measureCard);
+
 function cameraAt(k) {
   const z1 = lerp(14, 2.2, ss(0.05, 0.26, k)), z2 = lerp(z1, 1.25, ss(0.26, 0.4, k)), z3 = lerp(z2, 3.2, ss(0.72, 0.8, k)), z = lerp(z3, 14, ss(0.86, 0.99, k));
   const f = ss(0.72, 0.8, k) * (1 - ss(0.86, 0.96, k));
@@ -103,18 +115,22 @@ function cameraAt(k) {
   return { z, focus, wave, pickAt, dim: 0.38 * (1 - ss(0.88, 0.96, k)), rings: ss(0.12, 0.26, k) * (1 - ss(0.86, 0.92, k)), youGold: k < 0.54, fadeAll: ss(0.88, 0.96, k) };
 }
 function frame() {
-  const r = scene.getBoundingClientRect(); const k = calm ? 1 : clamp(-r.top / (r.height - innerHeight));
+  // Progress is measured against the stage, not innerHeight: on iPhone innerHeight changes as Safari's toolbar hides, which made the scene jump.
+  const r = scene.getBoundingClientRect(); const k = calm ? 1 : clamp(-r.top / (r.height - stage.offsetHeight));
+  const live = calm || (r.bottom > -100 && r.top < innerHeight + 100); // nothing to draw once the scene has scrolled away
+  if (live) {
   const cam = cameraAt(k); const pos = drawField(cv, cam, performance.now() / 1000);
   const sk = ss(0.03, 0.14, k) * (1 - ss(0.88, 0.99, k)); const s = Math.max(0.02, 1 - sk), o = 1 - ss(0.07, 0.13, k) + ss(0.9, 0.97, k);
   const sideP = innerWidth > 900 ? (1 - ss(0.1, 0.26, k)) * 24 : 0;
+  let hideCard = false;
   if (innerWidth > 900) { acct.style.left = 50 + sideP + "%"; acct.style.top = 50 + 17 * (1 - ss(0.05, 0.2, k)) - 13 * ss(0.88, 0.99, k) + "%"; acct.style.transform = `translate(-50%,-50%) scale(${s})`; }
   else { // phones: the card sits under the words (orbit.css), and comes back at the top of the last screen
-    const end = ss(0.86, 0.99, k) > 0; acct.style.left = "50%"; acct.style.top = end ? "14%" : "auto"; acct.style.bottom = end ? "auto" : ""; acct.style.transform = `translate(-50%,0) scale(${s})`;
-  } acct.style.opacity = o; acct.style.visibility = o > 0.01 ? "visible" : "hidden";
+    const end = ss(0.86, 0.99, k) > 0; acct.style.left = "50%"; acct.style.top = end ? "14%" : "auto"; acct.style.bottom = end ? "auto" : ""; acct.style.transform = `translate(-50%,0) scale(${s})`; hideCard = !end && !roomForCard;
+  } const co = hideCard ? 0 : o; acct.style.opacity = co; acct.style.visibility = co > 0.01 ? "visible" : "hidden";
   caps.forEach((c, i) => {
     const [a, b] = CH[i]; const w = 0.022; // each caption is fully readable for most of its chapter
     const v = i === 0 ? 1 - ss(b - 0.04, b, k) : i === caps.length - 1 ? ss(a, a + w, k) : ss(a, a + w, k) * (1 - ss(b - w, b, k));
-    c.style.opacity = v; c.style.filter = `blur(${(1 - v) * 3}px)`; c.style.transform = `translateY(${(1 - v) * 10}px)`; c.style.pointerEvents = v > 0.5 && i === 0 ? "auto" : "none";
+    c.style.opacity = v; c.style.visibility = v > 0.01 ? "visible" : "hidden"; c.style.filter = v > 0.995 ? "none" : `blur(${(1 - v) * 3}px)`; c.style.transform = `translateY(${(1 - v) * 10}px)`; c.style.pointerEvents = v > 0.5 && i === 0 ? "auto" : "none";
   });
   promos.style.opacity = caps[0].style.opacity; promos.style.pointerEvents = "none";
   prog.forEach((p, i) => { const [a, b] = CH[i]; p.style.setProperty("--k", clamp((k - a) / (b - a))); });
@@ -124,10 +140,11 @@ function frame() {
     t.style.opacity = on ? 1 : 0; const flip = x > cv.clientWidth - 260;
     t.style.left = flip ? "auto" : x + 16 + "px"; t.style.right = flip ? cv.clientWidth - x + 16 + "px" : "auto"; t.style.top = y - 10 + "px";
   });
+  cue.style.opacity = 1 - ss(0.005, 0.04, k);
+  }
   // the nav is light over the cream pages, dark again over the people slide
   const pr = people.getBoundingClientRect();
   nav.classList.toggle("light", paper.getBoundingClientRect().top < 70 && !(pr.top < 70 && pr.bottom > 70));
-  cue.style.opacity = 1 - ss(0.005, 0.04, k);
   if (!calm) requestAnimationFrame(frame);
 }
 function raf(t) { lenis && lenis.raf(t); requestAnimationFrame(raf); }
@@ -231,6 +248,8 @@ waitlist();
 // ------------------------------------------------------------------ footer: the field in navy ink under the wordmark
 const mega = $("mega");
 (function tickMega() {
+  const mr = mega.getBoundingClientRect();
+  if (mr.top > innerHeight + 100 || mr.bottom < -100) { if (!calm) requestAnimationFrame(tickMega); return; }
   const dpr = Math.min(2, devicePixelRatio || 1), W = mega.clientWidth, H = mega.clientHeight;
   if (W && mega.width !== W * dpr) { mega.width = W * dpr; mega.height = H * dpr; }
   const g = mega.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); const t = performance.now() / 1000;
@@ -248,5 +267,5 @@ const hexfield = $("hexfield");
 if (hexfield) {
   const cell = () => Array.from({ length: 6 }, () => "0123456789ABCDEF"[(Math.random() * 16) | 0]).join("");
   const draw = () => { const cols = Math.ceil(hexfield.clientWidth / 66) || 12; let s = ""; for (let r = 0; r < 20; r++) s += Array.from({ length: cols }, cell).join("  ") + "\n"; hexfield.textContent = s; };
-  draw(); if (!calm) setInterval(draw, 1100);
+  draw(); if (!calm) setInterval(() => { const b = hexfield.getBoundingClientRect(); if (b.top < innerHeight && b.bottom > 0) draw(); }, 1100);
 }
