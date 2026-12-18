@@ -133,3 +133,34 @@ footer h4{margin:0 0 .8rem;font-size:.72rem;font-weight:600;letter-spacing:.18em
 .people .link{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--linel)}
 .people .link:hover{border-color:var(--gold)}
 @media (max-width:900px){.people{padding:4rem 0 5rem}.people .wrap{grid-template-columns:1fr;gap:2rem}.people .statue{margin:0 -1.5rem}.people .statue img{mask-image:linear-gradient(180deg,#000 70%,transparent);-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent)}}
+
+
+/* ---------------------------------------------------------------- the hero as in the December mockup: a serif headline,
+   gold for the one action, and Plutus standing on a stone podium whose face is the account card. The statue, the
+   columns and the halo of rings are children of the card, so they shrink and fade with it as the scroll pulls back. */
+.logo img{height:32px;width:auto}
+.nav nav .invite-btn{opacity:1;background:var(--gold);color:var(--navy);font-weight:600;padding:0 1.1rem;min-height:2.6rem;margin-left:.4rem;transition:background-color .4s}.nav nav .invite-btn:hover{background:var(--gold-2)}
+.nav.light nav .invite-btn{background:var(--navy);color:var(--bone)}
+.cap .c.hero h1{font:400 clamp(3rem,6.2vw,6rem)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.015em}
+.cap .c.hero .btn:not(.ghost){background:var(--gold);border-color:var(--gold);color:var(--navy);--mark:var(--gold)}.cap .c.hero .btn:not(.ghost):hover{background:var(--gold-2);border-color:var(--gold-2)}
+.promos{position:absolute;left:0;right:0;bottom:4.6rem;margin:0;padding:0 1.5rem;list-style:none;display:flex;justify-content:space-between;gap:1.5rem;width:min(1200px,calc(100% - 3rem));margin:0 auto;font-size:.95rem;color:var(--bone);transition:opacity .3s}
+.promos li{display:flex;align-items:center;gap:.6rem}.promos li::before{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23E2A93A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M2.5 8.5l3.5 3.5 7.5-8'/></svg>") center/contain no-repeat}
+@media (min-width:901px){
+ .cue{left:auto;right:1.5rem;transform:none;bottom:2rem}.cue span{display:none}
+ .acct{width:min(420px,82vw);aspect-ratio:1.55;border-radius:2px;background:linear-gradient(180deg,#FFFDF5,#F3EDDC);box-shadow:0 60px 80px -40px rgba(0,0,0,.7)}
+ /* the cornice: a stone ledge the god stands on, just wider than the card */
+ .acct::before{content:"";position:absolute;left:-6%;right:-6%;top:-14px;height:14px;background:linear-gradient(180deg,#F6F0DF,#D9CFB5);box-shadow:0 1px 0 rgba(31,42,68,.25)}
+ /* the columns either side */
+ .acct .col{position:absolute;top:-10px;bottom:-12px;width:9%;background:repeating-linear-gradient(90deg,#F4EDDA 0 18%,#DDD2B6 18% 34%);box-shadow:inset 0 0 0 1px rgba(31,42,68,.12)}
+ .acct .col::before,.acct .col::after{content:"";position:absolute;left:-18%;right:-18%;height:10px;background:linear-gradient(180deg,#FBF6E8,#D9CFB5);box-shadow:0 1px 0 rgba(31,42,68,.2)}
+ .acct .col::before{top:-10px}.acct .col::after{bottom:-12px}
+ .acct .col.l{left:-9%}.acct .col.r{right:-9%}
+  /* Plutus, keyed off the engraving's own night (src/media/plutus-cut.png, made from plutus.jpg), feet on the cornice */
+ .acct .god{position:absolute;left:50%;bottom:calc(100% + 11px);height:min(42vh,400px);width:auto;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 30px 30px rgba(0,0,0,.45))}
+ /* the halo of rings behind him, fine gold lines fading at the edge and gone before the card */
+ .acct .halo{position:absolute;left:50%;bottom:calc(100% - 7vh);width:min(70vh,640px);aspect-ratio:1;transform:translate(-50%,28%);border-radius:50%;pointer-events:none;
+   background:repeating-radial-gradient(circle,rgba(226,169,58,.3) 0 1px,transparent 1px 22px);
+   -webkit-mask-image:radial-gradient(circle,#000 18%,transparent 70%),linear-gradient(180deg,#000 68%,transparent 76%);-webkit-mask-composite:source-in;
+   mask-image:radial-gradient(circle,#000 18%,transparent 70%),linear-gradient(180deg,#000 68%,transparent 76%);mask-composite:intersect}
+}
+@media (max-width:900px){.acct .god,.acct .col,.acct .halo,.acct::before,.promos{display:none}}
