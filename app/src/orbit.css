@@ -155,7 +155,7 @@ footer h4{margin:0 0 .8rem;font-size:.72rem;font-weight:600;letter-spacing:.18em
  .acct .col::before,.acct .col::after{content:"";position:absolute;left:-18%;right:-18%;height:10px;background:linear-gradient(180deg,#FBF6E8,#D9CFB5);box-shadow:0 1px 0 rgba(31,42,68,.2)}
  .acct .col::before{top:-10px}.acct .col::after{bottom:-12px}
  .acct .col.l{left:-9%}.acct .col.r{right:-9%}
-  /* Plutus, keyed off the engraving's own night (src/media/plutus-cut.png, made from plutus.jpg), feet on the cornice */
+  /* Plutus, the statue cut out of its temple (src/media/plutus-cut.webp, made from the statue picture), feet on the cornice */
  .acct .god{position:absolute;left:50%;bottom:calc(100% + 11px);height:min(42vh,400px);width:auto;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 30px 30px rgba(0,0,0,.45))}
  /* the halo of rings behind him, fine gold lines fading at the edge and gone before the card */
  .acct .halo{position:absolute;left:50%;bottom:calc(100% - 7vh);width:min(70vh,640px);aspect-ratio:1;transform:translate(-50%,28%);border-radius:50%;pointer-events:none;
