@@ -459,7 +459,7 @@
 .ms-amt, .pod-amt, .pod-step span, .h-id, .h-amt, .ld-amt, .ld-ico, .mid { font-weight: 560; letter-spacing: -0.035em; }
 .appbar .apptabs a { font-size: 14px; letter-spacing: 0; text-transform: none; font-weight: 400; }
 
-/* ---------------------------------------------------------------- one look with the homepage (tokens.css, home.css)
+/* ---------------------------------------------------------------- one look with the earlier homepage
    Near-black, no gold, headlines set light, small corners, sentence-case tabs. The colours are in style.css. */
 body h1, body h2, body .signin-title, body .w-title, body .dc-title, body .win-title, body .reveal-title, body .page-title, body .sheet-card h2 { font-weight: 300; letter-spacing: -0.03em; font-stretch: normal; }
 body .btn, body .chip, body .tabs, body .tab, body .seg, body .seg button, body .subnav, body .subnav a, body .apptabs, body .apptabs a { border-radius: 8px; }

@@ -18,7 +18,7 @@
   --text: #F4F4F2;
   --muted: #A6A6AB;
   --dim: #8B8B92;
-  /* no accent colour: actions and money are set in the text colour (tokens.css) */
+  /* no accent colour: actions and money are set in the text colour */
   --accent: #F4F4F2;
   --accent-2: #FFFFFF;
   --accent-ink: #0A0A0B;

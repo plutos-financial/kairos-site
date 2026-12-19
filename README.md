@@ -1,10 +1,19 @@
-# Plutos
+# Plutos website
 
-Plutos Savings, Inc. · prize-linked savings · **test money only**
+Plutos Savings, Inc. · prize-linked savings
 
-Plutos is a savings account with a prize draw: savers keep every dollar they put in, and the interest is handed out as prizes. This repo holds everything: the website, the smart contracts, and a small money server.
+Plutos is prize-linked savings: the interest savers' money earns funds a monthly prize draw.
 
-The site is at **https://winplutos.tech** (Base Sepolia, Base's free test network). The old address, plutos-financial.github.io/kairos-site, forwards there. It has:
+This repository is **https://winplutos.tech**. It holds two things:
+
+- **The website**: the homepage and its reading pages (How it works, How it's built, Security, Privacy).
+- **The demo**: an earlier test edition on a test network, with test money only. Its Savings and Draws pages (`app.html`, `draws.html`) are still published, with the smart contracts, the keeper and the small money server behind them.
+
+The pilot at app.winplutos.tech is a separate codebase and is not in this repository.
+
+## The demo (test money only)
+
+The demo runs on Base Sepolia, Base's free test network. The old address, plutos-financial.github.io/kairos-site, forwards to winplutos.tech. The demo has:
 
 - **Chainlink VRF draws**: winners are picked with a verifiable random number, and the Draws page animates every draw step by step (entries lined up, Chainlink's number, one spot on the line per prize), redoing the vault's math in the browser and checking it against the blockchain.
 - **Add money in one tap**: free test dollars go straight into savings, as many as you like (up to $1,000,000 a tap). **Apple Pay** through Coinbase's onramp is there too, as a preview of the real checkout, in Coinbase's test mode (no card is charged; Coinbase's guest checkout allows $500 a week).
@@ -14,7 +23,7 @@ The site is at **https://winplutos.tech** (Base Sepolia, Base's free test networ
 
 Old `/beta/` links redirect to the main site. The original demo edition (simple random source, free test dollars, contracts in `deployments/84532.json`) is still in the code and can be built with `node sync.mjs && npx vite build`.
 
-Nothing here moves real money. Coinbase runs in sandbox mode (cards are never charged) and the dollars are test tokens.
+Nothing in the demo moves real money. Coinbase runs in sandbox mode (cards are never charged) and the dollars are test tokens.
 
 ---
 
@@ -79,6 +88,8 @@ Edit, commit, push to `main`, and the site updates. Text and layout live in the 
 
 | File | What it does |
 |---|---|
+| `orbit.css`, `orbit.js` | The homepage (`index.html`): the scrolled opening scene, the name, the draw, the waitlist form |
+| `how.css`, `how.js` | How it works (`how-it-works.html`), on the homepage's colours and fonts |
 | `app.js` | The Savings page (`app.html`): sign-in, balance, save / withdraw, next draw |
 | `draws.js` | The Draws page (`draws.html`): countdown, winners, past draws, the team's draw controls |
 | `drawshow.js` | The draw animation: lines up the entries (read from the vault with `drawLine`), shows the random number, picks each prize's spot, checks the result |
@@ -112,7 +123,7 @@ Local test chain: run `anvil`, deploy with `forge script script/Deploy.s.sol` (d
 
 ## Before real money (not built yet, on purpose)
 
-- **Legal structure first.** In the US, prize-linked savings is clearly allowed for banks and credit unions. A non-bank running one raises lottery, money-transmitter and securities questions. Nothing here should hold real funds until counsel signs off.
+- **Legal sign-off first.** Nothing here should hold real funds until counsel signs off.
 - **Coinbase production access**: onramp business approval, SMS verification of phone numbers, and the Apple Pay domain.
 - **A real tokenized T-bill fund** behind an adapter matching `ITBillFund`, with the issuer's allowlisting.
 - **Identity checks (KYC)**: the vault has an allowlist switch (`setDepositRules`).
